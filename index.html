@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F26B00">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Sankalpa</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css">
+<style>
+:root{--o:#F26B00;--ob:#B35A1F;--ol:#FFF1E0;--cream:#FFF6EE;--line:#FFE3C4}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;font-family:'Comic Neue','Comic Sans MS',cursive;color:var(--ob)}
+.wrap{max-width:420px;margin:0 auto;padding:18px 16px 40px}
+.screen{display:none}
+.screen.on{display:block}
+.head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:700;color:var(--o)}
+.date{font-size:12px;font-weight:700;color:var(--ob);background:var(--ol);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.hello{font-size:34px;font-weight:700;color:var(--o);line-height:1.1}
+.sub{font-size:15px;color:var(--ob);margin:6px 0 16px}
+.intent{background:var(--o);border-radius:22px;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#fff;cursor:pointer;margin-bottom:18px}
+.intent small{font-size:13px;color:var(--ol);display:block}
+.intent b{font-size:18px}
+.plus{width:42px;height:42px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.plus i{font-size:22px;color:var(--o)}
+.sec{font-size:16px;font-weight:700;color:var(--o);margin:0 0 10px}
+.wide{display:flex;align-items:center;gap:14px;background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:14px 16px;cursor:pointer;margin-bottom:12px}
+.wide .ic{width:52px;height:52px;border-radius:50%;background:var(--o);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.wide .ic i{font-size:26px;color:#fff}
+.wide b{font-size:17px;color:var(--o);display:block}
+.wide span{font-size:12px;color:var(--ob)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 6px 12px;text-align:center;cursor:pointer}
+.tile .ic{width:46px;height:46px;border-radius:50%;background:var(--ol);margin:0 auto;display:flex;align-items:center;justify-content:center}
+.tile .ic i{font-size:22px;color:var(--o)}
+.tile b{display:block;margin-top:8px;font-size:15px;color:var(--o)}
+.tile span{font-size:11px;color:var(--ob)}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:16px;color:var(--o)}
+.muted{font-size:12px;color:var(--ob);margin:0}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+button{font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--o);border-radius:999px;padding:8px 14px}
+button.solid{background:var(--o);color:#fff;border-color:var(--o)}
+button.chip.on{background:var(--o);color:#fff;border-color:var(--o)}
+button.back{border:none;background:var(--ol);padding:8px 12px}
+.label{display:inline-block;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;background:var(--o);color:#fff;border-radius:999px;padding:8px 14px}
+select,input[type=text],input[type=date],input[type=time]{font-family:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--ob);background:#fff;width:100%;min-width:0}
+.filters{display:grid;gap:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.stat{background:var(--cream);border:1px solid var(--line);border-radius:16px;padding:12px}
+.stat span{font-size:12px;color:var(--ob);display:block}
+.stat b{font-size:20px;color:var(--o)}
+.box{position:relative;height:230px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line);font-size:14px}
+.row small{display:block;font-size:12px;color:var(--ob)}
+.row .amt{font-weight:700;color:var(--o);white-space:nowrap}
+.list{max-height:360px;overflow-y:auto}
+.rule{display:grid;grid-template-columns:1fr 120px auto;gap:8px;align-items:center;margin-top:8px}
+.rule button{padding:6px 10px}
+.empty{text-align:center;padding:24px 8px;color:var(--ob);font-size:15px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--o);color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;display:none;z-index:9}
+details summary{font-size:16px;font-weight:700;color:var(--o);cursor:pointer}
+.addrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.addrow input[type=text]{grid-column:1/-1}
+.addrow button{grid-column:1/-1}
+.addrow.inline{grid-template-columns:1fr auto}
+.addrow.inline button{grid-column:auto}
+.ev{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.ev:last-of-type{border-bottom:none}
+.evd{width:50px;height:54px;border-radius:14px;background:var(--ol);text-align:center;padding-top:7px;flex-shrink:0}
+.evd b{display:block;font-size:19px;color:var(--o);line-height:1}
+.evd span{font-size:11px;color:var(--ob)}
+.evt{flex:1;min-width:0}
+.evt b{display:block;font-size:15px;color:var(--o);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evt small{font-size:12px;color:var(--ob)}
+.del{border:none;background:none;color:var(--ob);padding:4px 6px;font-size:16px;line-height:1}
+.ti-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.box-c{width:28px;height:28px;border-radius:9px;border:2px solid var(--o);background:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0;cursor:pointer;padding:0}
+.box-c.on{background:var(--o)}
+.box-c i{font-size:18px;color:#fff}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--o);flex-shrink:0}
+.tt{flex:1;font-size:16px;color:var(--ob);word-break:break-word;min-width:0}
+.tt.done{text-decoration:line-through;color:#c49a78}
+.sep{font-size:12px;font-weight:700;color:var(--ob);margin:14px 0 2px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<section class="screen on" id="home">
+<div class="head">
+<div class="brand">
+<svg viewBox="0 0 80 80" width="40" height="40" role="img">
+<title>Sankalpa emblem</title>
+<circle cx="40" cy="40" r="38" fill="#FFF1E0" stroke="#F26B00" stroke-width="3"/>
+<path d="M 52 60 C 64 46, 64 28, 52 18 C 40 28, 40 46, 52 60 Z" fill="#1E88E5"/>
+<path d="M 52 60 C 58 48, 58 30, 52 18 C 46 30, 46 48, 52 60 Z" fill="#43A047"/>
+<circle cx="52" cy="34" r="4.5" fill="#FDD835" stroke="#8E24AA" stroke-width="1.5"/>
+<rect x="14" y="37" width="46" height="8" rx="4" fill="#F26B00" transform="rotate(-35 37 41)"/>
+</svg>
+Sankalpa
+</div>
+<div class="date" id="today"></div>
+</div>
+
+<div class="hello">Welcome Sandeep!</div>
+<div class="sub">A calm, disciplined day begins with one intention.</div>
+
+<div class="intent" onclick="toast('Intentions come in the next version')">
+<div><small>Today's sankalpa</small><b>Set your intention</b></div>
+<div class="plus"><i class="ti ti-plus" aria-hidden="true"></i></div>
+</div>
+
+<div class="card" id="upcoming">
+<h3>Upcoming events</h3>
+<div id="ev"></div>
+<div class="addrow">
+<input type="text" id="evTitle" placeholder="Event name" aria-label="Event name">
+<input type="date" id="evDate" aria-label="Event date">
+<input type="time" id="evTime" aria-label="Event time" value="09:00">
+<button class="solid" onclick="addEvent()">Add event</button>
+</div>
+</div>
+
+<div class="sec">Your practices</div>
+<div class="wide" onclick="toast('Yojana comes in the next version')">
+<div class="ic"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+<div style="flex:1"><b>Yojana</b><span>Plan your day with purpose</span></div>
+<i class="ti ti-chevron-right" style="font-size:20px;color:var(--o)" aria-hidden="true"></i>
+</div>
+
+<div class="grid">
+<div class="tile" onclick="openDhana()"><div class="ic"><i class="ti ti-coins" aria-hidden="true"></i></div><b>Dhana</b><span>Wealth</span></div>
+<div class="tile" onclick="toast('Dana comes in the next version')"><div class="ic"><i class="ti ti-heart-handshake" aria-hidden="true"></i></div><b>Dana</b><span>Donations</span></div>
+<div class="tile" onclick="toast('Japa comes in the next version')"><div class="ic"><i class="ti ti-music" aria-hidden="true"></i></div><b>Japa</b><span>Chanting</span></div>
+<div class="tile" onclick="toast('Nidra comes in the next version')"><div class="ic"><i class="ti ti-moon" aria-hidden="true"></i></div><b>Nidra</b><span>Sleep</span></div>
+<div class="tile" onclick="toast('Darshan comes in the next version')"><div class="ic"><i class="ti ti-building-church" aria-hidden="true"></i></div><b>Darshan</b><span>Temple visits</span></div>
+<div class="tile" onclick="toast('Lekha comes in the next version')"><div class="ic"><i class="ti ti-notebook" aria-hidden="true"></i></div><b>Lekha</b><span>Notes</span></div>
+<div class="tile" onclick="openTodo()"><div class="ic"><i class="ti ti-checklist" aria-hidden="true"></i></div><b>Karya Suchi</b><span>To-do list</span></div>
+</div>
+</section>
+
+<section class="screen" id="todo">
+<div class="head">
+<button class="back" onclick="showHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<div><div class="brand" style="font-size:22px">Karya Suchi</div><div class="muted">To-do list · कार्य सूची</div></div>
+</div>
+<div class="card">
+<div class="addrow inline">
+<input type="text" id="todoText" placeholder="Type an item · कार्य लिखें" aria-label="New to-do item">
+<button class="solid" onclick="addTodo()">Add · जोड़ें</button>
+</div>
+<p class="muted" id="todoCount" style="margin-top:8px"></p>
+</div>
+<div class="card" id="todoList"></div>
+</section>
+
+<section class="screen" id="dhana">
+<div class="head">
+<button class="back" onclick="showHome()"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<div class="brand" style="font-size:22px">Dhana</div>
+</div>
+
+<div class="card">
+<h3>Import your expenses</h3>
+<p class="muted">Pick one or more Excel (.xlsx) or CSV files. Everything stays on this device.</p>
+<div class="btns">
+<label class="label"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i> Choose files<input type="file" id="file" accept=".xlsx,.xls,.csv" multiple hidden></label>
+<button onclick="loadSample()">Try sample data</button>
+<button onclick="clearData()">Clear</button>
+</div>
+<p class="muted" id="status" style="margin-top:10px"></p>
+</div>
+
+<div id="content">
+<div class="card" id="empty" style="display:none">
+<div class="empty">No expenses yet. Import your Excel file or try the sample data to see your charts.</div>
+</div>
+
+<div class="card filters">
+<h3>Filter</h3>
+<select id="month" onchange="state.month=this.value;render()"></select>
+<div class="chips" id="catChips"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><span>Total spent</span><b id="sTotal">₹0</b></div>
+<div class="stat"><span>Transactions</span><b id="sCount">0</b></div>
+<div class="stat"><span>Top category</span><b id="sTop">-</b></div>
+<div class="stat"><span>Average</span><b id="sAvg">₹0</b></div>
+</div>
+
+<div class="card">
+<h3>By category</h3>
+<div class="box"><canvas id="pie"></canvas></div>
+</div>
+
+<div class="card">
+<h3>By month</h3>
+<div class="box"><canvas id="bar"></canvas></div>
+</div>
+
+<div class="card">
+<h3>Expenses</h3>
+<div class="list" id="list"></div>
+</div>
+
+<div class="card">
+<details id="rulesDetails">
+<summary>Category rules (auto-assign)</summary>
+<p class="muted" style="margin-top:8px">If an expense description contains the keyword, it gets that category. Anything else goes to Other.</p>
+<div id="rulesBox"></div>
+<div class="btns">
+<button onclick="addRule()">Add rule</button>
+<button class="solid" onclick="saveRules()">Save rules</button>
+</div>
+</details>
+</div>
+</div>
+</section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
+
+const CATS=['Food','Groceries','Transport','Shopping','Bills','Health','Entertainment','Donations','Other'];
+const COLORS=['#F26B00','#FB8C00','#FDD835','#43A047','#1E88E5','#8E24AA','#E53935','#00897B','#9E9E9E'];
+const DEFAULT_RULES=[['swiggy','Food'],['zomato','Food'],['restaurant','Food'],['cafe','Food'],['bigbasket','Groceries'],['blinkit','Groceries'],['dmart','Groceries'],['grocery','Groceries'],['uber','Transport'],['ola cabs','Transport'],['petrol','Transport'],['fuel','Transport'],['metro','Transport'],['amazon','Shopping'],['flipkart','Shopping'],['myntra','Shopping'],['electricity','Bills'],['recharge','Bills'],['jio','Bills'],['airtel','Bills'],['house rent','Bills'],['broadband','Bills'],['pharmacy','Health'],['medical','Health'],['hospital','Health'],['apollo','Health'],['netflix','Entertainment'],['movie','Entertainment'],['temple','Donations'],['donation','Donations'],['charity','Donations']];
+
+const LS={
+get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
+set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+
+let rules=LS.get('sankalpa-rules',null)||DEFAULT_RULES.map(([kw,cat])=>({kw,cat}));
+let expenses=[];
+let state={month:'all',cats:new Set(CATS)};
+let draft=[];
+let charts={};
+let todos=LS.get('sankalpa-todos',[]);
+let events=LS.get('sankalpa-events',null)||seedEvents();
+
+function $(id){return document.getElementById(id)}
+function toast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(toast._t);toast._t=setTimeout(()=>t.style.display='none',1800)}
+function money(n){return '₹'+Math.round(n).toLocaleString('en-IN')}
+function monthKey(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
+function monthLabel(k){return new Date(+k.slice(0,4),+k.slice(5)-1,1).toLocaleString('en-US',{month:'short',year:'numeric'})}
+function colorFor(c){return COLORS[CATS.indexOf(c)]||'#9E9E9E'}
+function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo(0,0)}
+function showHome(){showScreen('home');renderUpcoming()}
+function openDhana(){showScreen('dhana');renderAll()}
+function openTodo(){showScreen('todo');renderTodos();setTimeout(()=>$('todoText').focus(),50)}
+
+function categorize(desc){
+const d=(desc||'').toLowerCase();
+for(const r of rules){if(r.kw&&d.includes(r.kw.toLowerCase()))return r.cat}
+return 'Other';
+}
+
+function seedEvents(){
+const now=new Date();
+return [[0,'Satsang at home','10:00'],[1,'Ekadashi fast','06:30'],[3,'Dentist appointment','18:00'],[6,'Team review','09:00']].map(([d,t,tm],i)=>({id:'e'+i,title:t,date:ymd(addDays(now,d)),time:tm}));
+}
+function eventStart(e){const [y,m,d]=e.date.split('-').map(Number);const [h,mi]=(e.time||'00:00').split(':').map(Number);return new Date(y,m-1,d,h,mi)}
+function renderUpcoming(){
+const box=$('ev');
+box.innerHTML='';
+const today=new Date();today.setHours(0,0,0,0);
+const list=events.filter(e=>eventStart(e)>=today).sort((a,b)=>eventStart(a)-eventStart(b)).slice(0,5);
+if(!list.length){const d=document.createElement('div');d.className='empty';d.style.padding='12px 4px';d.textContent='No upcoming events. Add one below.';box.appendChild(d);return}
+list.forEach(e=>{
+const when=eventStart(e);
+const row=document.createElement('div');row.className='ev';
+const dt=document.createElement('div');dt.className='evd';
+const dd=document.createElement('b');dd.textContent=when.getDate();
+const mm=document.createElement('span');mm.textContent=when.toLocaleDateString('en-US',{month:'short'});
+dt.appendChild(dd);dt.appendChild(mm);
+const info=document.createElement('div');info.className='evt';
+const t=document.createElement('b');t.textContent=e.title;
+const s=document.createElement('small');
+s.textContent=when.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' · '+when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'});
+info.appendChild(t);info.appendChild(s);
+const del=document.createElement('button');del.className='del';del.setAttribute('aria-label','Delete event');
+del.innerHTML='<i class="ti ti-x" aria-hidden="true"></i>';
+del.onclick=()=>deleteEvent(e.id);
+row.appendChild(dt);row.appendChild(info);row.appendChild(del);box.appendChild(row);
+});
+}
+function addEvent(){
+const title=$('evTitle').value.trim();
+const date=$('evDate').value;
+if(!title){toast('Type an event name first');return}
+if(!date){toast('Pick a date');return}
+events.push({id:uid(),title,date,time:$('evTime').value||'09:00'});
+LS.set('sankalpa-events',events);
+$('evTitle').value='';
+renderUpcoming();
+toast('Event added');
+}
+function deleteEvent(id){events=events.filter(e=>e.id!==id);LS.set('sankalpa-events',events);renderUpcoming()}
+
+function addTodo(){
+const input=$('todoText');
+const text=input.value.trim();
+if(!text){toast('Type an item first');return}
+todos.push({id:uid(),text,done:false});
+LS.set('sankalpa-todos',todos);
+input.value='';
+renderTodos();
+input.focus();
+}
+function toggleTodo(id){
+const t=todos.find(x=>x.id===id);
+if(t)t.done=!t.done;
+LS.set('sankalpa-todos',todos);
+renderTodos();
+}
+function deleteTodo(id){todos=todos.filter(x=>x.id!==id);LS.set('sankalpa-todos',todos);renderTodos()}
+function todoItem(t){
+const row=document.createElement('div');row.className='ti-item';
+const cb=document.createElement('button');
+cb.className='box-c'+(t.done?' on':'');
+cb.setAttribute('role','checkbox');
+cb.setAttribute('aria-checked',t.done?'true':'false');
+cb.setAttribute('aria-label',t.done?'Mark not done':'Mark done');
+if(t.done)cb.innerHTML='<i class="ti ti-check" aria-hidden="true"></i>';
+cb.onclick=()=>toggleTodo(t.id);
+row.appendChild(cb);
+if(!t.done){const dot=document.createElement('span');dot.className='dot';row.appendChild(dot)}
+const txt=document.createElement('span');txt.className='tt'+(t.done?' done':'');txt.textContent=t.text;
+row.appendChild(txt);
+const del=document.createElement('button');del.className='del';del.setAttribute('aria-label','Delete item');
+del.innerHTML='<i class="ti ti-x" aria-hidden="true"></i>';
+del.onclick=()=>deleteTodo(t.id);
+row.appendChild(del);
+return row;
+}
+function renderTodos(){
+const box=$('todoList');
+box.innerHTML='';
+const pending=todos.filter(t=>!t.done);
+const done=todos.filter(t=>t.done);
+$('todoCount').textContent=todos.length?(done.length+' of '+todos.length+' done'):'Nothing yet · अभी कुछ नहीं. Add your first item above.';
+if(!todos.length){const d=document.createElement('div');d.className='empty';d.textContent='Your list is empty · सूची रिक्त है.';box.appendChild(d);return}
+pending.forEach(t=>box.appendChild(todoItem(t)));
+if(done.length){
+const sep=document.createElement('div');sep.className='sep';sep.textContent='Done · सम्पन्न';box.appendChild(sep);
+done.forEach(t=>box.appendChild(todoItem(t)));
+}
+}
+
+$('todoText').addEventListener('keydown',e=>{if(e.key==='Enter')addTodo()});
+
+function parseDate(v){
+if(v instanceof Date)return isNaN(v)?null:v;
+if(typeof v==='number'){const p=XLSX.SSF.parse_date_code(v);if(p)return new Date(p.y,p.m-1,p.d)}
+const s=String(v||'').trim();
+const m=s.match(/^(\d{1,2})[\/\-.](\d{1,2})[\/\-.](\d{2,4})/);
+if(m){let y=+m[3];if(y<100)y+=2000;return new Date(y,+m[2]-1,+m[1])}
+const t=Date.parse(s);
+return isNaN(t)?null:new Date(t);
+}
+function parseAmount(v){
+if(typeof v==='number')return v;
+const s=String(v||'').replace(/[^0-9.\-]/g,'');
+return s===''?NaN:parseFloat(s);
+}
+function findHeader(rows){
+for(let i=0;i<Math.min(rows.length,20);i++){
+const r=rows[i].map(c=>String(c).toLowerCase());
+const d=r.findIndex(c=>/date/.test(c));
+const a=r.findIndex(c=>/amount|amt|debit|spent|withdraw|price|value/.test(c));
+if(d>=0&&a>=0){
+const de=r.findIndex(c=>/desc|narr|particular|detail|remark|merchant|payee|item|name/.test(c));
+return {row:i,d,a,de};
+}
+}
+return null;
+}
+function parseWorkbook(buf,name){
+const wb=XLSX.read(new Uint8Array(buf),{type:'array'});
+const out=[];
+for(const sn of wb.SheetNames){
+const rows=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,raw:true,defval:''});
+const h=findHeader(rows);
+if(!h)continue;
+for(let i=h.row+1;i<rows.length;i++){
+const r=rows[i];
+const date=parseDate(r[h.d]);
+const amt=parseAmount(r[h.a]);
+if(!date||isNaN(amt)||amt===0)continue;
+const desc=h.de>=0?String(r[h.de]||'').trim():'';
+out.push({date,amount:Math.abs(amt),desc,cat:categorize(desc),src:name});
+}
+}
+return out;
+}
+
+$('file').addEventListener('change',async e=>{
+const files=[...e.target.files];
+let added=0;const bad=[];
+for(const f of files){
+try{
+const items=parseWorkbook(await f.arrayBuffer(),f.name);
+if(items.length){expenses.push(...items);added+=items.length}else bad.push(f.name);
+}catch(err){bad.push(f.name)}
+}
+e.target.value='';
+$('status').textContent=added?'Added '+added+' expenses.':'';
+if(bad.length)toast('Could not read: '+bad.join(', '));
+renderAll();
+});
+
+function loadSample(){
+const names=[['Swiggy order',180,650],['Zomato dinner',350,650],['BigBasket groceries',900,2200],['Ola cabs',120,380],['Petrol pump',1500,2500],['Amazon order',400,2800],['Electricity bill',1100,1800],['Jio recharge',299,299],['Apollo pharmacy',200,900],['Netflix',199,199],['Temple donation',101,501],['Cafe coffee',120,300],['House rent',12000,12000]];
+expenses=[];
+const now=new Date();
+for(let m=2;m>=0;m--){
+const base=new Date(now.getFullYear(),now.getMonth()-m,1);
+for(let idx=0;idx<names.length;idx++){
+const [desc,lo,hi]=names[idx];
+if(idx>2&&Math.random()<0.4)continue;
+const day=1+Math.floor(Math.random()*27);
+const amount=Math.round(lo+Math.random()*(hi-lo));
+expenses.push({date:new Date(base.getFullYear(),base.getMonth(),day),amount,desc,cat:categorize(desc),src:'sample'});
+}
+}
+$('status').textContent='Loaded sample expenses for the last 3 months.';
+renderAll();
+}
+function clearData(){
+expenses=[];state.month='all';state.cats=new Set(CATS);
+$('status').textContent='';
+renderAll();
+}
+
+function buildMonthOptions(){
+const keys=[...new Set(expenses.map(e=>monthKey(e.date)))].sort();
+const sel=$('month');
+sel.innerHTML='';
+const all=document.createElement('option');all.value='all';all.textContent='All months';sel.appendChild(all);
+keys.forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=monthLabel(k);sel.appendChild(o)});
+if(state.month!=='all'&&!keys.includes(state.month))state.month='all';
+sel.value=state.month;
+}
+function buildChips(){
+const box=$('catChips');
+box.innerHTML='';
+const reset=document.createElement('button');
+reset.className='chip';
+reset.textContent='Reset';
+reset.onclick=()=>{state.cats=new Set(CATS);renderAll()};
+box.appendChild(reset);
+CATS.forEach(c=>{
+const b=document.createElement('button');
+b.className='chip'+(state.cats.has(c)?' on':'');
+b.textContent=c;
+b.onclick=()=>{state.cats.has(c)?state.cats.delete(c):state.cats.add(c);renderAll()};
+box.appendChild(b);
+});
+}
+function filtered(){
+return expenses.filter(e=>(state.month==='all'||monthKey(e.date)===state.month)&&state.cats.has(e.cat));
+}
+
+function makeCharts(){
+if(charts.pie)return;
+charts.pie=new Chart($('pie'),{type:'doughnut',data:{labels:[],datasets:[{data:[],backgroundColor:[],borderWidth:0}]},options:{maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}});
+charts.bar=new Chart($('bar'),{type:'bar',data:{labels:[],datasets:[{label:'Spent',data:[],backgroundColor:'#F26B00',borderRadius:8}]},options:{maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}}});
+}
+
+function render(){
+const f=filtered();
+const total=f.reduce((s,e)=>s+e.amount,0);
+const byCat={};
+f.forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+e.amount});
+const cats=Object.keys(byCat).sort((a,b)=>byCat[b]-byCat[a]);
+$('sTotal').textContent=money(total);
+$('sCount').textContent=f.length;
+$('sTop').textContent=cats[0]||'-';
+$('sAvg').textContent=money(f.length?total/f.length:0);
+$('empty').style.display=expenses.length?'none':'block';
+$('content').style.display='block';
+
+makeCharts();
+charts.pie.data.labels=cats;
+charts.pie.data.datasets[0].data=cats.map(c=>Math.round(byCat[c]));
+charts.pie.data.datasets[0].backgroundColor=cats.map(colorFor);
+charts.pie.update();
+
+const monthTotals={};
+expenses.filter(e=>state.cats.has(e.cat)).forEach(e=>{const k=monthKey(e.date);monthTotals[k]=(monthTotals[k]||0)+e.amount});
+const mk=Object.keys(monthTotals).sort();
+charts.bar.data.labels=mk.map(monthLabel);
+charts.bar.data.datasets[0].data=mk.map(k=>Math.round(monthTotals[k]));
+charts.bar.update();
+
+const list=$('list');
+list.innerHTML='';
+if(!f.length){
+const d=document.createElement('div');d.className='empty';d.textContent='Nothing matches these filters.';list.appendChild(d);
+}
+[...f].sort((a,b)=>b.date-a.date).slice(0,300).forEach(e=>{
+const row=document.createElement('div');row.className='row';
+const left=document.createElement('div');
+const t=document.createElement('div');t.textContent=e.desc||e.cat;
+const s=document.createElement('small');s.textContent=e.date.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})+' · '+e.cat;
+left.appendChild(t);left.appendChild(s);
+const a=document.createElement('div');a.className='amt';a.textContent=money(e.amount);
+row.appendChild(left);row.appendChild(a);list.appendChild(row);
+});
+}
+
+function renderAll(){buildMonthOptions();buildChips();render()}
+
+function renderRules(){
+const box=$('rulesBox');
+box.innerHTML='';
+draft.forEach((r,i)=>{
+const wrap=document.createElement('div');wrap.className='rule';
+const inp=document.createElement('input');inp.type='text';inp.placeholder='Keyword, e.g. swiggy';inp.value=r.kw;
+inp.oninput=()=>{draft[i].kw=inp.value};
+const sel=document.createElement('select');
+CATS.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;if(c===r.cat)o.selected=true;sel.appendChild(o)});
+sel.onchange=()=>{draft[i].cat=sel.value};
+const del=document.createElement('button');del.textContent='✕';
+del.onclick=()=>{draft.splice(i,1);renderRules()};
+wrap.appendChild(inp);wrap.appendChild(sel);wrap.appendChild(del);
+box.appendChild(wrap);
+});
+}
+function addRule(){draft.push({kw:'',cat:'Other'});renderRules()}
+function saveRules(){
+rules=draft.filter(r=>r.kw&&r.kw.trim()).map(r=>({kw:r.kw.trim().toLowerCase(),cat:r.cat}));
+LS.set('sankalpa-rules',rules);
+expenses.forEach(e=>{e.cat=categorize(e.desc)});
+toast('Rules saved');
+renderAll();
+}
+$('rulesDetails').addEventListener('toggle',function(){
+if(this.open){draft=rules.map(r=>({...r}));renderRules()}
+});
+
+$('evDate').value=ymd(new Date());
+renderUpcoming();
+$('today').textContent=new Date().toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'});
+</script>
+</body>
+</html>
