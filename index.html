@@ -183,6 +183,31 @@ details summary{font-size:16px;font-weight:700;color:var(--o);cursor:pointer}
 .gatecard{background:var(--card);border-radius:22px;padding:22px;width:100%;max-width:340px;border:1px solid var(--line)}
 .gatecard h3{margin:0 0 6px;font-size:24px;color:var(--o)}
 .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--o);color:#fff;padding:10px 16px;border-radius:999px;font-weight:600;font-size:14px;display:none;z-index:70;max-width:90%;text-align:center}
+.qb .qt{font-family:"Cormorant Garamond",Georgia,serif;font-size:17px;font-style:italic;line-height:1.5;margin:0 0 6px}
+.qb .qr{font-size:13px;margin:0}
+.mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px;margin-top:10px}
+.mmgrid img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;cursor:pointer;background:var(--sf)}
+.mmview{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:200;display:none;flex-direction:column}
+.mmview.on{display:flex}
+.mmview .mmbar{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:10px;color:#fff}
+.mmview .mmstage{flex:1;overflow:auto;text-align:center}
+.mmview .mmstage img{display:inline-block;max-width:100%;height:auto;margin:auto}
+.evov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.evbox{background:var(--sf);border:1px solid var(--ob);border-radius:18px;padding:16px;width:100%;max-width:420px;box-shadow:var(--shadow)}
+.edt{background:none;border:none;color:var(--muted);font-size:18px;padding:6px;cursor:pointer;flex-shrink:0}
+.bead-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 12px}
+.bead-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
+.bead-row .bead{grid-column:2}
+.rbtn{grid-column:3;justify-self:end;width:34px;height:34px;border-radius:8px;border:none;background:#2e9e5b;color:#fff;font-size:14px;font-weight:800;line-height:1;padding:0;cursor:pointer;box-shadow:0 4px 0 #1b6b3c,0 6px 8px rgba(0,0,0,.25);transition:transform .05s,box-shadow .05s}
+.rbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #1b6b3c}
+.bead{width:96px;height:96px;border-radius:50%;border:none;background:var(--o);color:#fff;font-size:30px;font-weight:800;line-height:1;white-space:nowrap;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:var(--shadow);cursor:pointer;padding:0;transition:transform .08s}
+.bead:active{transform:scale(.94)}
+.marq{overflow:hidden;margin:18px 0 6px;padding:12px 0;border-radius:14px;background:#fff6dc;border:1px solid #e7b24a}
+.marq-track{display:inline-flex;white-space:nowrap;animation:marq 32s linear infinite;font-size:16px;font-weight:800;letter-spacing:.02em;color:#b4480a}
+.marq-track span{padding-right:48px}
+.marq-track span::after{content:'✦';margin-left:48px;color:#e08a1e}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
 </style>
 </head>
 <body>
@@ -251,7 +276,7 @@ Saṅkalpa
 </div>
 
 <div class="grid">
-<div class="tile" onclick="go('artha')"><div class="ic"><i class="ti ti-coins" aria-hidden="true"></i></div><b>Artha</b><span>Economic development</span></div>
+<div class="tile" onclick="go('artha')"><div class="ic"><i class="ti ti-coins" aria-hidden="true"></i></div><b>Artha</b><span>Wealth</span></div>
 <div class="tile" onclick="go('dana')"><div class="ic"><i class="ti ti-heart-handshake" aria-hidden="true"></i></div><b>Dāna</b><span>Donations</span></div>
 <div class="tile" onclick="go('japa')"><div class="ic"><i class="ti ti-circle-dotted" aria-hidden="true"></i></div><b>Japa</b><span>Chanting</span></div>
 <div class="tile" onclick="go('niyama')"><div class="ic"><i class="ti ti-mood-smile" aria-hidden="true"></i></div><b>Niyama</b><span>Regulative principles</span></div>
@@ -261,7 +286,9 @@ Saṅkalpa
 <div class="tile" onclick="go('todo')"><div class="ic"><i class="ti ti-checklist" aria-hidden="true"></i></div><b>Kārya Sūcī</b><span>To-do list</span></div>
 <div class="tile" onclick="go('sadhana')"><div class="ic"><i class="ti ti-flower" aria-hidden="true"></i></div><b>Sādhanā</b><span>Practice dashboard</span></div>
 <div class="tile" onclick="go('report')"><div class="ic"><i class="ti ti-chart-dots" aria-hidden="true"></i></div><b>Samīkṣā</b><span>Report</span></div>
+<div class="tile" onclick="go('mindmap')"><div class="ic"><i class="ti ti-sitemap" aria-hidden="true"></i></div><b>BG Mind Map</b><span>Bhagavad-gītā</span></div>
 </div>
+<div class="marq" aria-label="Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare.... Chant and Be Happy"><div class="marq-track" aria-hidden="true"><span>Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare.... Chant and Be Happy</span><span>Hare Krishna Hare Krishna Krishna Krishna Hare Hare | Hare Rama Hare Rama Rama Rama Hare Hare.... Chant and Be Happy</span></div></div>
 </section>
 
 <section class="screen" id="events">
@@ -298,6 +325,7 @@ Saṅkalpa
 <div class="btns" style="margin-top:0"><button class="solid" onclick="addEvent()">Add event</button></div>
 </div>
 </div>
+<div class="card qb" data-q="calendar"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="niyama">
@@ -329,6 +357,7 @@ Saṅkalpa
 <div class="stat"><span>Not followed this month</span><b id="nMonNo" style="font-size:17px">0</b></div>
 <div class="stat"><span>Current streak</span><b id="nStreak" style="font-size:17px">0</b></div>
 </div>
+<div class="card qb" data-q="niyama"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="nidra">
@@ -358,6 +387,7 @@ Saṅkalpa
 </div>
 <div class="card"><h3>Weekly pattern</h3><p class="muted" id="nUsual"></p><div id="nWeekly" style="margin-top:6px"></div></div>
 <div class="card"><h3>History</h3><div id="nList"></div></div>
+<div class="card qb" data-q="nidra"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="darshan">
@@ -390,6 +420,7 @@ Saṅkalpa
 <div class="stat"><span>All visits</span><b id="dsTotal" style="font-size:17px">0</b></div>
 </div>
 <div class="card"><h3>Visit history</h3><div id="dsList"></div></div>
+<div class="card qb" data-q="darshan"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="report">
@@ -409,10 +440,28 @@ Saṅkalpa
 <div class="card"><h3 id="rpT_sleep">Sleep</h3><div style="position:relative;height:220px"><canvas id="rpSleep"></canvas></div></div>
 <div class="card"><h3 id="rpT_sadhana">Sādhanā minutes</h3><div style="position:relative;height:220px"><canvas id="rpSadhana"></canvas></div></div>
 <div class="card"><h3 id="rpT_niyama">Niyama</h3><div style="position:relative;height:220px"><canvas id="rpNiyama"></canvas></div></div>
-<div class="card"><h3 id="rpT_spend">Artha: spending by category</h3><div style="position:relative;height:240px"><canvas id="rpSpend"></canvas></div></div>
+<div class="card"><h3 id="rpT_spend">Wealth: spending by category</h3><div style="position:relative;height:240px"><canvas id="rpSpend"></canvas></div></div>
 <div class="card"><h3 id="rpT_dana">Dāna given</h3><div style="position:relative;height:220px"><canvas id="rpDana"></canvas></div></div>
 <div class="card"><h3 id="rpT_darshan">Darśana visits</h3><div style="position:relative;height:220px"><canvas id="rpDarshan"></canvas></div></div>
+<div class="card qb" data-q="report"><p class="qt"></p><p class="qr"></p></div>
 </section>
+
+<section class="screen" id="mindmap">
+<div class="head">
+<button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<div><div class="brand" style="font-size:24px">BG Mind Map</div><div class="muted">Bhagavad-gītā mind maps</div></div>
+</div>
+<div class="card">
+<div class="rowh"><span class="muted" id="mmState">Loading…</span><select id="mmChapter" style="width:auto" aria-label="Chapter" onchange="mmRender()"><option value="">All chapters</option></select></div>
+<div class="mmgrid" id="mmGrid"></div>
+</div>
+<div class="card qb" data-q="mindmap"><p class="qt"></p><p class="qr"></p></div>
+</section>
+<div class="mmview" id="mmView" role="dialog" aria-modal="true" aria-label="Mind map viewer">
+<div class="mmbar"><button onclick="mmClose()">Close</button><span id="mmTitle"></span><span><button onclick="mmStep(-1)" aria-label="Previous">‹ Prev</button> <button onclick="mmStep(1)" aria-label="Next">Next ›</button> <button onclick="mmZoomBy(-.25)" aria-label="Zoom out">−</button> <button onclick="mmZoomBy(.25)" aria-label="Zoom in">+</button></span></div>
+<div class="mmstage" id="mmStage"><img id="mmImg" alt=""></div>
+<p id="mmCap" style="color:#fff;padding:8px 12px;margin:0"></p>
+</div>
 
 <section class="screen" id="sadhana">
 <div class="head">
@@ -446,6 +495,7 @@ Saṅkalpa
 </div>
 <div class="card"><h3>Minutes this week</h3><div id="shWeek"></div></div>
 <div class="card"><h3>Recent practices</h3><div id="shList"></div></div>
+<div class="card qb" data-q="sadhana"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="todo">
@@ -476,6 +526,7 @@ Saṅkalpa
 <p class="muted" id="todoCount" style="margin-top:10px"></p>
 </div>
 <div class="card" id="todoList"></div>
+<div class="card qb" data-q="karya"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="notes">
@@ -495,6 +546,7 @@ Saṅkalpa
 </div>
 </div>
 <div class="card" id="folderList"></div>
+<div class="card qb" data-q="lekha"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="notesFolder">
@@ -535,7 +587,7 @@ Saṅkalpa
 <section class="screen" id="artha">
 <div class="head">
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
-<div><div class="brand" style="font-size:24px">Artha</div><div class="muted">Economic development</div></div>
+<div><div class="brand" style="font-size:24px">Artha</div><div class="muted">Wealth</div></div>
 </div>
 
 <div class="card">
@@ -620,6 +672,7 @@ Saṅkalpa
 </div>
 </details>
 </div>
+<div class="card qb" data-q="wealth"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="dana">
@@ -657,12 +710,17 @@ Saṅkalpa
 <input type="text" id="dSearch" placeholder="Search purpose or occasion" aria-label="Search history" oninput="renderDana()" style="margin-bottom:8px">
 <div id="dList"></div>
 </div>
+<div class="card qb" data-q="dana"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="japa">
 <div class="head">
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Japa</div><div class="muted">Chanting</div></div>
+</div>
+<div class="card">
+<div class="bead-wrap"><div class="bead-row"><span></span><button class="bead" id="jBead" onclick="beadTap()" aria-label="Count one bead">0</button><button class="rbtn" id="jReset" onclick="beadReset()" aria-label="Reset bead count to 0" title="Reset bead count to 0">R</button></div><div class="muted" id="jBeadTxt">108 beads = 1 round</div></div>
+<div class="rowh" style="margin-top:10px"><span class="muted" id="jAudioState">Chanting audio</span><button id="jAudioBtn" onclick="jAudioToggle()" aria-label="Play or pause chanting"><i class="ti ti-player-play" aria-hidden="true"></i> Play</button></div>
 </div>
 <div class="card">
 <div class="muted">Today</div>
@@ -705,6 +763,7 @@ Saṅkalpa
 </div>
 </div>
 <div class="card"><h3>Entries</h3><div id="jList"></div></div>
+<div class="card qb" data-q="japa"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 <section class="screen" id="yojana">
@@ -740,6 +799,7 @@ Saṅkalpa
 </div>
 </div>
 <div id="yList"></div>
+<div class="card qb" data-q="yojana"><p class="qt"></p><p class="qr"></p></div>
 </section>
 
 </div>
@@ -782,15 +842,6 @@ Saṅkalpa
 </div>
 <p class="muted" id="backupMsg" style="margin-top:8px"></p>
 </div>
-<div class="card">
-<h3>Support Saṅkalpa</h3>
-<p class="muted">If Saṅkalpa helps you and you find it useful in improving your life, you may donate any amount you like.</p>
-<p style="margin:8px 0"><b>UPI ID:</b> sandeepkc65@oksbi</p>
-<div class="btns">
-<button class="solid" onclick="copyUpi()">Copy UPI ID</button>
-<button onclick="payUpi()">Pay with UPI app</button>
-</div>
-</div>
 <div class="card" id="driveCard">
 <h3>Google Drive</h3>
 <p class="muted">Your data and Darśana photos are saved in the Drive folder you link here. Saṅkalpa only reads and writes files in that folder.</p>
@@ -801,6 +852,22 @@ Saṅkalpa
 <p class="muted" id="driveStatus" style="margin-top:8px">Keeps a safe copy of your data in your Google Drive, so you can restore it on a new phone.</p>
 <div class="btns" id="driveBtns">
 <button class="solid" onclick="driveTurnOn()">Turn on backup</button>
+</div>
+</div>
+<div class="card" id="fbCard">
+<h3>Feedback</h3>
+<p class="muted">Share a suggestion, a bug report or a feature request.</p>
+<textarea id="fbText" rows="4" maxlength="2000" placeholder="Write your feedback (at least 10 characters)" aria-label="Feedback"></textarea>
+<div class="btns"><button class="solid" id="fbBtn" onclick="sendFeedback()">Submit feedback</button></div>
+<p class="muted" id="fbMsg" style="margin-top:8px"></p>
+</div>
+<div class="card">
+<h3>Support Saṅkalpa</h3>
+<p class="muted">If Saṅkalpa helps you and you find it useful in improving your life, you may donate any amount you like.</p>
+<p style="margin:8px 0"><b>UPI ID:</b> sandeepkc65@oksbi</p>
+<div class="btns">
+<button class="solid" onclick="copyUpi()">Copy UPI ID</button>
+<button onclick="payUpi()">Pay with UPI app</button>
 </div>
 </div>
 </aside>
@@ -828,7 +895,7 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.s
 const CATS=['Food','Groceries','Transport','Shopping','Bills','Health','Entertainment','Donations','Other'];
 const COLORS=['#C2661A','#E9A24A','#C9A24A','#7A9E6B','#5B7FA6','#8E5A9E','#B5523B','#3F8C80','#A89A8A'];
 const EMOJIS=['😊','🙏','🌸','✨','💪','🌼','😌','🙂','❤️','🌞','🕉️','🌿'];
-const DEFAULT_RULES=[['swiggy','Food'],['zomato','Food'],['restaurant','Food'],['cafe','Food'],['bigbasket','Groceries'],['blinkit','Groceries'],['dmart','Groceries'],['grocery','Groceries'],['uber','Transport'],['ola cabs','Transport'],['petrol','Transport'],['fuel','Transport'],['metro','Transport'],['amazon','Shopping'],['flipkart','Shopping'],['myntra','Shopping'],['electricity','Bills'],['recharge','Bills'],['jio','Bills'],['airtel','Bills'],['house rent','Bills'],['broadband','Bills'],['pharmacy','Health'],['medical','Health'],['hospital','Health'],['apollo','Health'],['netflix','Entertainment'],['movie','Entertainment'],['temple','Donations'],['donation','Donations'],['charity','Donations']];
+const DEFAULT_RULES=[['auto','Transport'],['metro','Transport'],['bus to','Transport'],['bus from','Transport'],['bus 🚌','Transport'],['cab','Transport'],['train','Transport'],['coolie','Transport'],['van fees','Transport'],['food court','Food'],['lunch','Food'],['dinner','Food'],['dosa','Food'],['restaurant','Food'],['cafe','Food'],['zomato','Food'],['swiggy','Food'],['hotel','Food'],['sattvam','Food'],['samron','Food'],['amritam','Food'],['paakashaale','Food'],['saravana','Food'],['tea for','Food'],['cool drinks','Food'],['doughnut','Food'],['chocolate','Food'],['lollipop','Food'],['ice 🍦','Food'],['candy','Food'],['sweet','Food'],['cake','Food'],['juice','Food'],['biscuits','Food'],['meat stall','Food'],['medicine','Health'],['tablet','Health'],['dolo','Health'],['dart','Health'],['solvin','Health'],['ointment','Health'],['hospital','Health'],['syrup','Health'],['tonic','Health'],['ayurvedic','Health'],['water bill','Bills'],['bescom','Bills'],['electricity','Bills'],['jio','Bills'],['recharge','Bills'],['fibernet','Bills'],['internet','Bills'],['house rent','Bills'],['house planning','Bills'],['e-khata','Bills'],['gas','Bills'],['school fees','Bills'],['shopping','Shopping'],['amazon','Shopping'],['flipkart','Shopping'],['myntra','Shopping'],['dhoti','Shopping'],['kurta','Shopping'],['saree','Shopping'],['iron ','Shopping'],['cloth','Shopping'],['slipper','Shopping'],['chappal','Shopping'],['coupon','Shopping'],['diaper','Shopping'],['soap','Shopping'],['detergent','Shopping'],['body wash','Shopping'],['toy','Shopping'],['bag','Shopping'],['photo','Shopping'],['printout','Shopping'],['stationary','Shopping'],['sewing','Shopping'],['thread','Shopping'],['machine stand','Shopping'],['repair','Shopping'],['mixer','Shopping'],['earphone','Shopping'],['ear phones','Shopping'],['luggage','Shopping'],['keychain','Shopping'],['calendar','Shopping'],['camera','Shopping'],['gun','Shopping'],['bottle','Shopping'],['haircut','Shopping'],['cotton','Shopping'],['heater','Shopping'],['gift','Shopping'],['offering','Donations'],['seva','Donations'],['prasad','Donations'],['iskcon','Donations'],['temple','Donations'],['mandir','Donations'],['matha','Donations'],['dhama','Donations'],['dwara','Donations'],['vigraha','Donations'],['yajna','Donations'],['annadana','Donations'],['sankalp','Donations'],['patron','Donations'],['tolc','Donations'],['flower','Donations'],['tulasi','Donations'],['gopi chandan','Donations'],['ghee lamp','Donations'],['sakshi mala','Donations'],['spiritual','Donations'],['gulkand','Groceries'],['srirangapattana','Entertainment'],['milk','Groceries'],['curd','Groceries'],['paneer','Groceries'],['ghee','Groceries'],['fruit','Groceries'],['banana','Groceries'],['apple','Groceries'],['mango','Groceries'],['orange','Groceries'],['pomegranate','Groceries'],['jack','Groceries'],['jaggery','Groceries'],['vegetable','Groceries'],['soppu','Groceries'],['coconut','Groceries'],['rice','Groceries'],['ragi','Groceries'],['mill (ragi)','Groceries'],['sugar','Groceries'],['balekai','Groceries'],['zepto','Groceries'],['ekart','Groceries'],['gramrajya','Groceries'],['grocer','Groceries'],['bushara','Groceries'],['oil','Groceries'],['ginger','Groceries'],['rose water','Groceries'],['organic','Groceries'],['trip','Entertainment'],['sports','Entertainment'],['movie','Entertainment'],['fun fiesta','Entertainment']];
 
 const LS={
 get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -906,7 +973,8 @@ artha:()=>renderArtha(),
 dana:()=>renderDana(),
 japa:()=>renderJapa(),
 yojana:()=>renderYojana(),
-report:()=>renderReport()
+report:()=>renderReport(),
+mindmap:()=>loadMindMaps()
 };
 const navMap={home:'home',japa:'japa',artha:'artha',notes:'notes',notesFolder:'notes',notesPage:'notes',todo:'todo'};
 function go(id){
@@ -1033,7 +1101,8 @@ list.forEach(e=>{
 const when=e.start;
 box.appendChild(el('div',{class:'ev'},
 el('div',{class:'evd'},el('b',{text:String(when.getDate())}),el('span',{text:when.toLocaleDateString('en-US',{month:'short'})})),
-el('div',{class:'evt'},el('b',{text:e.title}),el('small',{text:when.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' · '+(e.allDay?e.sub:when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(e.repeat!=='none'?' · repeats':''))}))
+el('div',{class:'evt'},el('b',{text:e.title}),el('small',{text:when.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'})+' · '+(e.allDay?e.sub:when.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'})+(e.repeat!=='none'?' · repeats':''))})),
+e.virtual?null:el('button',{class:'edt','aria-label':'Edit event',onclick:()=>editEvent(e.id)},el('i',{class:'ti ti-pencil','aria-hidden':'true'}))
 ));
 });
 }
@@ -1062,6 +1131,7 @@ if(!items.length){list.appendChild(el('div',{class:'empty',text:'Nothing planned
 items.forEach(o=>list.appendChild(el('div',{class:'ev'},
 el('div',{class:'evd'},el('b',{text:o.allDay?'All':o.start.toLocaleTimeString('en-US',{hour:'numeric',minute:'2-digit'}).replace(' ','').replace(/:00/,'')}),el('span',{text:o.allDay?'day':''})),
 el('div',{class:'evt'},el('b',{text:o.title}),el('small',{text:o.virtual?o.sub:(o.repeat==='none'?'One-time':'Repeats '+o.repeat)})),
+o.virtual?null:el('button',{class:'edt','aria-label':'Edit event',onclick:()=>editEvent(o.id)},el('i',{class:'ti ti-pencil','aria-hidden':'true'})),
 o.virtual?null:el('button',{class:'del','aria-label':'Delete event',onclick:()=>deleteEvent(o.id)},el('i',{class:'ti ti-x','aria-hidden':'true'}))
 )));
 }
@@ -1084,6 +1154,42 @@ function deleteEvent(id){
 events=events.filter(e=>e.id!==id);
 LS.set('sankalpa-events',events);
 renderCalendar();renderUpcoming();renderHomeStats();
+}
+
+function editEvent(id){
+const ev=events.find(x=>x.id===id);
+if(!ev){toast('Event not found');return}
+const close=()=>ov.remove();
+const title=el('input',{type:'text',value:ev.title,'aria-label':'Event name'});
+const date=el('input',{type:'date',value:ev.date,'aria-label':'Event date'});
+const time=el('input',{type:'time',value:ev.time||'09:00','aria-label':'Event time'});
+const rep=el('select',{'aria-label':'Repeat'},
+ ...[['none','Does not repeat'],['weekly','Every week'],['monthly','Every month'],['yearly','Every year']].map(([v,l])=>el('option',{value:v,text:l})));
+rep.value=ev.repeat||'none';
+const save=()=>{
+ const t=title.value.trim();
+ if(!t){toast('Type an event name first');return}
+ if(!date.value){toast('Pick a date');return}
+ ev.title=t;ev.date=date.value;ev.time=time.value||'09:00';ev.repeat=rep.value;
+ LS.set('sankalpa-events',events);
+ calSel=ev.date;const d=parseYmd(ev.date);calView=new Date(d.getFullYear(),d.getMonth(),1);
+ close();renderCalendar();renderUpcoming();renderHomeStats();toast('Event updated');
+};
+const ov=el('div',{class:'evov',onclick:e=>{if(e.target===ov)close()}},
+ el('div',{class:'evbox'},
+  el('h3',{text:'Edit event'}),
+  el('div',{class:'form'},title,el('div',{class:'frow'},date,time),rep),
+  el('div',{class:'rowh',style:'margin-top:12px'},
+   el('button',{text:'Delete',onclick:()=>{
+     if(!confirm('Delete this event?'))return;
+     events=events.filter(x=>x.id!==id);LS.set('sankalpa-events',events);
+     close();renderCalendar();renderUpcoming();renderHomeStats();toast('Event deleted');
+   }}),
+   el('div',{},el('button',{text:'Cancel',onclick:close}),el('button',{class:'solid',text:'Save',onclick:save}))
+  )
+ ));
+document.body.appendChild(ov);
+title.focus();
 }
 
 /* Reminders (while the app is open) */
@@ -1416,7 +1522,7 @@ const used=new Set();
 const pick=re=>{const i=h.findIndex((c,j)=>!used.has(j)&&re.test(c));if(i>=0)used.add(i);return i};
 const d=pick(/date|txn|transaction date|posted|\bdt\b/);
 const ty=pick(/^(txn |transaction |)type$|dr\s*\/\s*cr|cr\s*\/\s*dr|^kind$/);
-const dr=pick(/debit|withdraw|spent|paid|outflow|\bdr\b/);
+const dr=pick(/debit|withdraw|spent|paid|outflow|expense|\bdr\b/);
 const cr=pick(/credit|deposit|received|income|inflow|refund|\bcr\b/);
 const a=pick(/amount|amt|price|cost|value|total|sum/);
 const de=pick(/desc|narr|particular|detail|remark|merchant|payee|item|name|purpose|note/);
@@ -1465,7 +1571,8 @@ async function handleFiles(files){
 const list=[...files].filter(f=>/\.(xlsx|xls|csv)$/i.test(f.name));
 if(!list.length){$('astatus').textContent='No Excel or CSV files were selected. Please choose .xlsx or .csv files.';return}
 let added=0,dupes=0;const problems=[];
-const seen=new Set(expenses.map(txKey));
+const have={};expenses.forEach(e=>{const k=txKey(e);have[k]=(have[k]||0)+1});
+const batch={};
 const counts={expense:0,income:0,refund:0};
 for(const f of list){
 try{
@@ -1474,8 +1581,8 @@ if(!res.items.length){problems.push(f.name+' (columns found: '+(res.headers.slic
 for(const it of res.items){
 it.cat=catFor(it);
 const k=txKey(it);
-if(seen.has(k)){dupes++;continue}
-seen.add(k);
+batch[k]=(batch[k]||0)+1;
+if(batch[k]<=(have[k]||0)){dupes++;continue}
 expenses.push(it);added++;counts[it.type]++;
 }
 }catch(err){problems.push(f.name+' (could not be read)')}
@@ -1721,6 +1828,7 @@ toast('Entry saved');
 }
 function deleteJapa(id){japa=japa.filter(x=>x.id!==id);saveJapa();renderJapa()}
 function renderJapa(){
+renderBeads();
 const t=jTarget();
 const today=new Date();
 const todayKey=ymd(today);
@@ -2544,12 +2652,12 @@ st('Niyama followed',ny+' of '+nk.length+' marked'),
 st('Average sleep',avgSleep?avgSleep.toFixed(1)+' h':'None'),
 st('Sādhanā',shMin+' min'),
 st('Darśana visits',String(dv)),
-st('Artha spent',money(spent)));
+st('Donations',money(danaTot)));
 $('rpT_japa').textContent='Japa rounds ('+jt+')';
 $('rpT_sleep').textContent='Sleep ('+totalSleep.toFixed(1)+' h)';
 $('rpT_sadhana').textContent='Sādhanā minutes ('+shMin+')';
 $('rpT_niyama').textContent='Niyama ('+ny+' of '+nk.length+' days followed)';
-$('rpT_spend').textContent='Artha: spending by category ('+money(spent)+')';
+$('rpT_spend').textContent='Wealth: spending by category ('+money(spent)+')';
 $('rpT_dana').textContent='Dāna given ('+money(danaTot)+')';
 $('rpT_darshan').textContent='Darśana visits ('+dv+')';
 const opts={plugins:{legend:{display:false}},scales:{y:{beginAtZero:true}}};
@@ -2611,6 +2719,170 @@ doc.save(name);
 toast('PDF saved in your default downloads folder: '+name);
 }
 
+/* Server connection: set these once the services in the setup instructions are ready */
+const API_URL='https://script.google.com/macros/s/AKfycbwowE6qN_zptGO3DpW1z39BSFopVNHKSDcFzzHWK8IJcm-zrhplOxsg8BzNkHjFxWog8A/exec';    // Web app address for quotes, mind maps and feedback. Leave empty until set up.
+const AUDIO_URL='';  // Address of an authorised chanting audio file. Leave empty until set up.
+
+/* Srila Prabhupada quotes: loaded from the central repository, cached on the phone */
+const QUOTE_FALLBACK=[{id:'wealth-srimad-bhagavatam-5-5-3',text:'A householder should lead such a life that he gets full opportunity to hear and chant. He should worship the Deity at home, observe festivals, invite friends in and give them prasāda. A householder should earn money for this purpose, not for sense gratification.',author:'Śrīla Prabhupāda',reference:'Śrīmad-Bhāgavatam 5.5.3',module:'wealth',language:'en',active:true}];
+let quoteShown=[],quotePos={};
+async function fetchQuotes(){
+let list=LS.get('sankalpa-quotes-cache',null);
+if(API_URL){
+try{
+const r=await fetch(API_URL+'?type=quotes');
+const j=await r.json();
+if(j&&Array.isArray(j.quotes)&&j.quotes.length){list=j.quotes;LS.set('sankalpa-quotes-cache',list)}
+}catch(e){}
+}
+return (Array.isArray(list)&&list.length?list:QUOTE_FALLBACK).filter(q=>q&&q.text&&q.active!==false);
+}
+async function pickQuotes(){
+const all=await fetchQuotes();
+const last=LS.get('sankalpa-quote-last',{});
+const next={};
+[...new Set(all.map(q=>q.module))].forEach(m=>{
+const n=all.filter(q=>q.module===m).length;
+const prev=typeof last[m]==='number'?last[m]:-1;
+next[m]=(prev+1)%n;
+});
+quoteShown=all;quotePos=next;
+LS.set('sankalpa-quote-last',next);
+renderQuoteBanners();
+}
+function renderQuoteBanners(){
+document.querySelectorAll('.qb[data-q]').forEach(box=>{
+const m=box.dataset.q;
+const qs=quoteShown.filter(q=>q.module===m);
+const qt=box.querySelector('.qt'),qr=box.querySelector('.qr');
+if(!qs.length){qt.textContent='Śrīla Prabhupāda quotes for this section will appear here.';qr.textContent='';return}
+const q=qs[(quotePos[m]||0)%qs.length];
+qt.textContent='“'+q.text+'”';
+qr.textContent='— '+(q.author||'Śrīla Prabhupāda')+(q.reference?', '+q.reference:'');
+});
+}
+
+/* Feedback: sent by the web app, never directly from the phone */
+let fbSending=false,fbPending=null;
+async function sendFeedback(){
+const text=$('fbText').value.trim();
+const msg=$('fbMsg');
+if(text.length<10){msg.textContent='Please write at least 10 characters.';return}
+if(text.length>2000){msg.textContent='Please keep your feedback under 2000 characters.';return}
+if(!API_URL){msg.textContent='Feedback is not connected yet, so nothing has been sent. Your text is still here.';return}
+if(fbSending)return;
+fbSending=true;
+const btn=$('fbBtn');btn.disabled=true;
+msg.textContent='Sending…';
+if(!fbPending)fbPending=uid();
+try{
+const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'feedback',id:fbPending,text:text,app:'sankalpa',sent:new Date().toISOString()})});
+const j=await r.json();
+if(!j||!j.ok)throw new Error(j&&j.error?j.error:'Server error');
+fbPending=null;
+$('fbText').value='';
+msg.textContent='Thank you. Your feedback has been sent.';
+}catch(e){
+msg.textContent='Feedback could not be sent. Please check your connection and try again. Your text is still here.';
+}finally{
+fbSending=false;btn.disabled=false;
+}
+}
+
+/* BG Mind Map: images listed by the central server, viewed full screen */
+let mmAll=[],mmList=[],mmCur=0,mmZ=1;
+async function loadMindMaps(){
+const st=$('mmState');
+st.textContent='Loading mind maps…';
+let list=LS.get('sankalpa-mm-cache',null);
+let fresh=false;
+if(API_URL){
+try{
+const r=await fetch(API_URL+'?type=mindmaps');
+const j=await r.json();
+if(j&&Array.isArray(j.images)){list=j.images;fresh=true;LS.set('sankalpa-mm-cache',list)}
+}catch(e){}
+}
+if(!API_URL&&!list){st.textContent='BG Mind Maps are not connected yet.';mmAll=[];mmRender();return}
+mmAll=(list||[]).filter(x=>x&&x.active!==false&&x.url).sort((a,b)=>(+a.chapter-+b.chapter)||(+a.verse-+b.verse)||((+a.order||0)-(+b.order||0)));
+const sel=$('mmChapter');
+const cur=sel.value;
+const chs=[...new Set(mmAll.map(x=>+x.chapter))];
+sel.innerHTML='<option value="">All chapters</option>'+chs.map(c=>'<option value="'+c+'">Chapter '+c+'</option>').join('');
+sel.value=cur;
+st.textContent=fresh?(mmAll.length+' mind map'+(mmAll.length===1?'':'s')):'Showing saved copy. The server could not be reached.';
+mmRender();
+}
+function mmRender(){
+const ch=$('mmChapter').value;
+mmList=ch?mmAll.filter(x=>String(x.chapter)===ch):mmAll;
+const grid=$('mmGrid');
+grid.innerHTML='';
+if(!mmList.length){grid.appendChild(el('div',{class:'empty',text:'No mind maps here yet.'}));return}
+mmList.forEach((x,i)=>{
+const img=el('img',{src:x.thumb||x.url,alt:x.title||('Chapter '+x.chapter+', verse '+x.verse),loading:'lazy',onclick:()=>mmOpen(i)});
+img.onerror=()=>img.replaceWith(el('div',{class:'empty',text:'Image unavailable'}));
+grid.appendChild(img);
+});
+}
+function mmOpen(i){mmCur=i;mmZ=1;$('mmView').classList.add('on');mmShow()}
+function mmClose(){$('mmView').classList.remove('on');$('mmImg').removeAttribute('src')}
+function mmStep(d){if(!mmList.length)return;mmCur=(mmCur+d+mmList.length)%mmList.length;mmZ=1;mmShow()}
+function mmZoomBy(d){mmZ=Math.min(4,Math.max(1,+(mmZ+d).toFixed(2)));mmApplyZoom()}
+function mmApplyZoom(){const im=$('mmImg');im.style.width=mmZ===1?'':(mmZ*100)+'%'}
+function mmShow(){
+const x=mmList[mmCur];if(!x)return;
+const im=$('mmImg');
+$('mmTitle').textContent=x.title||('Chapter '+x.chapter+', verse '+x.verse);
+$('mmCap').textContent=(x.description?x.description+'  ':'')+(mmList.length>1?'('+(mmCur+1)+' of '+mmList.length+')':'');
+im.onerror=()=>{$('mmCap').textContent='This image could not be loaded. Check your connection.'};
+im.src=x.url;
+mmApplyZoom();
+$('mmStage').scrollTo(0,0);
+}
+document.addEventListener('keydown',e=>{
+if(!$('mmView').classList.contains('on'))return;
+if(e.key==='Escape')mmClose();
+if(e.key==='ArrowRight')mmStep(1);
+if(e.key==='ArrowLeft')mmStep(-1);
+});
+
+/* Japa: chant audio, one player only, never starts by itself */
+let jAudio=null;
+function jAudioToggle(){
+const st=$('jAudioState'),btn=$('jAudioBtn');
+const setBtn=(playing)=>{btn.replaceChildren(el('i',{class:'ti '+(playing?'ti-player-pause':'ti-player-play'),'aria-hidden':'true'}),document.createTextNode(' '+(playing?'Pause':'Play')))};
+if(!AUDIO_URL){st.textContent='Chanting audio is not set up yet';return}
+if(!jAudio){
+jAudio=new Audio(AUDIO_URL);
+jAudio.preload='none';
+jAudio.onplaying=()=>{st.textContent='Playing';setBtn(true)};
+jAudio.onpause=()=>{if(!jAudio.ended){st.textContent='Paused';setBtn(false)}};
+jAudio.onended=()=>{st.textContent='Finished';setBtn(false)};
+jAudio.onerror=()=>{st.textContent='Could not load the audio. Check your connection.';setBtn(false)};
+}
+if(jAudio.paused){
+st.textContent='Loading…';
+jAudio.play().catch(()=>{st.textContent='Could not play the audio';setBtn(false)});
+}else{
+jAudio.pause();
+}
+}
+
+
+function beadReset(){
+LS.set('sankalpa-mala',0);renderBeads();toast('Bead count reset to 0');
+}
+/* Japa beads: 108 taps = 1 round; bead shows 1 to 108 */
+function renderBeads(){
+const b=$('jBead');if(b)b.textContent=LS.get('sankalpa-mala',0);
+}
+function beadTap(){
+let n=LS.get('sankalpa-mala',0);
+n=(n>=108?0:n)+1;
+LS.set('sankalpa-mala',n);
+if(n===108){jPlusOne();toast('108 done: +1 round')}else renderBeads();
+}
 /* Init */
 EMOJIS.forEach(e=>$('emoRow').appendChild(el('button',{class:'emo',type:'button',onclick:()=>addEmoji(e),'aria-label':'Add '+e},e)));
 renderIntent();
@@ -2625,6 +2897,7 @@ $('dDate').value=todayStr;
 $('jDate').value=todayStr;
 $('yDate').value=todayStr;
 migrateDarshanPhotos();
+pickQuotes();
 renderYSections();
 renderHomeStats();
 renderUpcoming();
