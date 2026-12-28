@@ -195,6 +195,22 @@ details summary{font-size:16px;font-weight:700;color:var(--o);cursor:pointer}
 .evov{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
 .evbox{background:var(--sf);border:1px solid var(--ob);border-radius:18px;padding:16px;width:100%;max-width:420px;box-shadow:var(--shadow)}
 .edt{background:none;border:none;color:var(--muted);font-size:18px;padding:6px;cursor:pointer;flex-shrink:0}
+.qb{touch-action:pan-y}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-14px -18px 0;padding:14px 18px}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary h3{margin:0}
+.acc>summary::after{content:'';width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;margin-right:4px;flex-shrink:0}
+.acc[open]>summary::after{transform:rotate(225deg)}
+.acc[open]>summary{margin-bottom:8px}
+.msel-row{display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap}
+.msel-row>.muted{width:84px;flex-shrink:0}
+.msel-wrap{flex:1;min-width:180px;position:relative}
+.msel-box{position:relative}
+.msel-sum{list-style:none;cursor:pointer;border:1px solid var(--ob);border-radius:12px;padding:9px 12px;background:var(--sf);display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.msel-sum::-webkit-details-marker{display:none}
+.msel-list{position:absolute;z-index:20;left:0;right:0;top:100%;margin-top:4px;background:var(--sf);border:1px solid var(--ob);border-radius:12px;box-shadow:var(--shadow);padding:6px;max-height:260px;overflow:auto}
+.msel-item{display:flex;align-items:center;gap:10px;padding:8px 6px;font-size:14px;cursor:pointer}
+.msel-item input{width:18px;height:18px;accent-color:var(--o)}
 .bead-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 12px}
 .bead-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
 .bead-row .bead{grid-column:2}
@@ -296,6 +312,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div class="brand" style="font-size:24px">Calendar</div>
 </div>
+<div class="card qb" data-q="calendar"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <div class="rowh">
 <button class="tb" onclick="calShift(-1)" aria-label="Previous month"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
@@ -325,7 +342,7 @@ Saṅkalpa
 <div class="btns" style="margin-top:0"><button class="solid" onclick="addEvent()">Add event</button></div>
 </div>
 </div>
-<div class="card qb" data-q="calendar"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="niyama">
@@ -333,6 +350,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Niyama</div><div class="muted">Regulative principles</div></div>
 </div>
+<div class="card qb" data-q="niyama"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <div class="rowh">
 <button class="tb" onclick="nShift(-1)" aria-label="Previous month"><i class="ti ti-chevron-left" aria-hidden="true"></i></button>
@@ -357,7 +375,7 @@ Saṅkalpa
 <div class="stat"><span>Not followed this month</span><b id="nMonNo" style="font-size:17px">0</b></div>
 <div class="stat"><span>Current streak</span><b id="nStreak" style="font-size:17px">0</b></div>
 </div>
-<div class="card qb" data-q="niyama"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="nidra">
@@ -365,6 +383,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Nidrā</div><div class="muted">Sleep</div></div>
 </div>
+<div class="card qb" data-q="nidra"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <h3>Log last night</h3>
 <div class="form">
@@ -387,7 +406,7 @@ Saṅkalpa
 </div>
 <div class="card"><h3>Weekly pattern</h3><p class="muted" id="nUsual"></p><div id="nWeekly" style="margin-top:6px"></div></div>
 <div class="card"><h3>History</h3><div id="nList"></div></div>
-<div class="card qb" data-q="nidra"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="darshan">
@@ -395,6 +414,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Darśana</div><div class="muted">Temple visits</div></div>
 </div>
+<div class="card qb" data-q="darshan"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <h3>Record a visit</h3>
 <div class="form">
@@ -420,7 +440,7 @@ Saṅkalpa
 <div class="stat"><span>All visits</span><b id="dsTotal" style="font-size:17px">0</b></div>
 </div>
 <div class="card"><h3>Visit history</h3><div id="dsList"></div></div>
-<div class="card qb" data-q="darshan"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="report">
@@ -428,6 +448,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Samīkṣā</div><div class="muted">Report</div></div>
 </div>
+<div class="card qb" data-q="report"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <h3>Month</h3>
 <div class="addrow inline">
@@ -435,6 +456,7 @@ Saṅkalpa
 <button class="solid" onclick="exportReportPdf()"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> Export PDF</button>
 </div>
 </div>
+<div class="btns"><button onclick="shareReportWhatsApp()"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Share on WhatsApp</button></div>
 <div class="stats3" id="rpStats"></div>
 <div class="card"><h3 id="rpT_japa">Japa rounds</h3><div style="position:relative;height:220px"><canvas id="rpJapa"></canvas></div></div>
 <div class="card"><h3 id="rpT_sleep">Sleep</h3><div style="position:relative;height:220px"><canvas id="rpSleep"></canvas></div></div>
@@ -443,7 +465,7 @@ Saṅkalpa
 <div class="card"><h3 id="rpT_spend">Wealth: spending by category</h3><div style="position:relative;height:240px"><canvas id="rpSpend"></canvas></div></div>
 <div class="card"><h3 id="rpT_dana">Dāna given</h3><div style="position:relative;height:220px"><canvas id="rpDana"></canvas></div></div>
 <div class="card"><h3 id="rpT_darshan">Darśana visits</h3><div style="position:relative;height:220px"><canvas id="rpDarshan"></canvas></div></div>
-<div class="card qb" data-q="report"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="mindmap">
@@ -451,11 +473,12 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">BG Mind Map</div><div class="muted">Bhagavad-gītā mind maps</div></div>
 </div>
+<div class="card qb" data-q="mindmap"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <div class="rowh"><span class="muted" id="mmState">Loading…</span><select id="mmChapter" style="width:auto" aria-label="Chapter" onchange="mmRender()"><option value="">All chapters</option></select></div>
 <div class="mmgrid" id="mmGrid"></div>
 </div>
-<div class="card qb" data-q="mindmap"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 <div class="mmview" id="mmView" role="dialog" aria-modal="true" aria-label="Mind map viewer">
 <div class="mmbar"><button onclick="mmClose()">Close</button><span id="mmTitle"></span><span><button onclick="mmStep(-1)" aria-label="Previous">‹ Prev</button> <button onclick="mmStep(1)" aria-label="Next">Next ›</button> <button onclick="mmZoomBy(-.25)" aria-label="Zoom out">−</button> <button onclick="mmZoomBy(.25)" aria-label="Zoom in">+</button></span></div>
@@ -468,6 +491,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Sādhanā</div><div class="muted">Practice dashboard</div></div>
 </div>
+<div class="card qb" data-q="sadhana"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <h3>Today at a glance</h3>
 <div class="stats">
@@ -495,7 +519,7 @@ Saṅkalpa
 </div>
 <div class="card"><h3>Minutes this week</h3><div id="shWeek"></div></div>
 <div class="card"><h3>Recent practices</h3><div id="shList"></div></div>
-<div class="card qb" data-q="sadhana"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="todo">
@@ -503,6 +527,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div class="brand" style="font-size:24px">Kārya Sūcī</div>
 </div>
+<div class="card qb" data-q="karya"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <div class="form">
 <input type="text" id="todoText" placeholder="Type an item" aria-label="New to-do item">
@@ -526,7 +551,7 @@ Saṅkalpa
 <p class="muted" id="todoCount" style="margin-top:10px"></p>
 </div>
 <div class="card" id="todoList"></div>
-<div class="card qb" data-q="karya"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="notes">
@@ -534,6 +559,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div class="brand" style="font-size:24px">Lekhā</div>
 </div>
+<div class="card qb" data-q="lekha"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <input type="text" id="nSearch" placeholder="Search all your pages" aria-label="Search pages" oninput="renderNotes()">
 </div>
@@ -546,7 +572,7 @@ Saṅkalpa
 </div>
 </div>
 <div class="card" id="folderList"></div>
-<div class="card qb" data-q="lekha"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="notesFolder">
@@ -589,9 +615,17 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Artha</div><div class="muted">Wealth</div></div>
 </div>
+<div class="card qb" data-q="wealth"><p class="qt"></p><p class="qr"></p></div>
+<details class="card acc" open>
+<summary><h3>Common filter</h3></summary>
+<p class="muted">Applies to the totals, merchants and both charts. Tick or untick to include or leave out.</p>
+<div class="msel-row"><span class="muted">Months</span><div id="cMonths" class="msel-wrap"></div></div>
+<div class="msel-row"><span class="muted">Categories</span><div id="cCats" class="msel-wrap"></div></div>
+</details>
 
-<div class="card">
-<h3>Statement files</h3>
+
+<details class="card acc">
+<summary><h3>Statement files</h3></summary>
 <p class="muted">Choose Excel (.xlsx) or CSV files. Data is saved on this phone. Duplicates are skipped when you import the same file again.</p>
 <div class="btns">
 <label class="label"><i class="ti ti-file-spreadsheet" aria-hidden="true"></i> Choose files<input type="file" id="afiles" accept=".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.ms-excel,text/csv" multiple hidden></label>
@@ -599,7 +633,7 @@ Saṅkalpa
 <button onclick="clearArtha()">Clear data</button>
 </div>
 <p class="muted" id="astatus" style="margin-top:10px"></p>
-</div>
+</details>
 
 <div class="card" id="aEmpty" style="display:none">
 <div class="empty">No transactions yet. Choose your files above.</div>
@@ -613,66 +647,54 @@ Saṅkalpa
 </div>
 <p class="muted" id="aCount" style="margin:-4px 2px 12px"></p>
 
-<div class="card">
-<h3>This month</h3>
+<details class="card acc">
+<summary><h3>This month</h3></summary>
 <p class="muted" id="mCompare"></p>
 <div id="mBars"></div>
-</div>
+</details>
 
-<div class="card">
-<h3>Monthly budgets</h3>
+<details class="card acc">
+<summary><h3>Monthly budgets</h3></summary>
 <p class="muted">Set a monthly limit per category. A bar turns red when you go over.</p>
 <div id="budgetBox"></div>
 <div class="btns"><button class="solid" onclick="saveBudgets()">Save budgets</button></div>
-</div>
+</details>
 
-<div class="card">
-<h3>Top merchants</h3>
+<details class="card acc">
+<summary><h3>Top merchants</h3></summary>
 <p class="muted">Expenses in the current filter view.</p>
 <div id="topMerch"></div>
-</div>
+</details>
 
-<div class="card">
-<h3>Common filter</h3>
-<p class="muted">Applies to the totals, merchants and both charts. Tap a chip to switch it off or on.</p>
-<h4>Months</h4>
-<div class="chips" id="cMonths"></div>
-<h4>Categories</h4>
-<div class="chips" id="cCats"></div>
-</div>
 
-<div class="card">
-<h3>Spending by category</h3>
+
+<details class="card acc">
+<summary><h3>Spending by category</h3></summary>
 <p class="muted">Expenses only. Filter this chart.</p>
-<h4>Months</h4>
-<div class="chips" id="pMonths"></div>
-<h4>Categories</h4>
-<div class="chips" id="pCats"></div>
+<div class="msel-row"><span class="muted">Months</span><div id="pMonths" class="msel-wrap"></div></div>
+<div class="msel-row"><span class="muted">Categories</span><div id="pCats" class="msel-wrap"></div></div>
 <div class="box"><canvas id="pie"></canvas></div>
-</div>
+</details>
 
-<div class="card">
-<h3>Spending by month</h3>
+<details class="card acc">
+<summary><h3>Spending by month</h3></summary>
 <p class="muted">Expenses only. Filter this chart.</p>
-<h4>Months</h4>
-<div class="chips" id="bMonths"></div>
-<h4>Categories</h4>
-<div class="chips" id="bCats"></div>
+<div class="msel-row"><span class="muted">Months</span><div id="bMonths" class="msel-wrap"></div></div>
+<div class="msel-row"><span class="muted">Categories</span><div id="bCats" class="msel-wrap"></div></div>
 <div class="box"><canvas id="bar"></canvas></div>
-</div>
+</details>
 
-<div class="card">
-<details id="rulesDetails">
-<summary>Category rules (auto-assign)</summary>
+<details class="card acc">
+<summary><h3>Category rules (auto-assign)</h3></summary>
+<div id="rulesDetails">
 <p class="muted" style="margin-top:8px">If a description contains the keyword, the expense gets that category. Anything else goes to Other.</p>
 <div id="rulesBox"></div>
 <div class="btns">
 <button onclick="addRule()">Add rule</button>
 <button class="solid" onclick="saveRules()">Save rules</button>
 </div>
-</details>
 </div>
-<div class="card qb" data-q="wealth"><p class="qt"></p><p class="qr"></p></div>
+</details>
 </section>
 
 <section class="screen" id="dana">
@@ -680,6 +702,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Dāna</div><div class="muted">Charity</div></div>
 </div>
+<div class="card qb" data-q="dana"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <h3>New entry</h3>
 <div class="form">
@@ -710,7 +733,7 @@ Saṅkalpa
 <input type="text" id="dSearch" placeholder="Search purpose or occasion" aria-label="Search history" oninput="renderDana()" style="margin-bottom:8px">
 <div id="dList"></div>
 </div>
-<div class="card qb" data-q="dana"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="japa">
@@ -718,6 +741,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Japa</div><div class="muted">Chanting</div></div>
 </div>
+<div class="card qb" data-q="japa"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <div class="bead-wrap"><div class="bead-row"><span></span><button class="bead" id="jBead" onclick="beadTap()" aria-label="Count one bead">0</button><button class="rbtn" id="jReset" onclick="beadReset()" aria-label="Reset bead count to 0" title="Reset bead count to 0">R</button></div><div class="muted" id="jBeadTxt">108 beads = 1 round</div></div>
 <div class="rowh" style="margin-top:10px"><span class="muted" id="jAudioState">Chanting audio</span><button id="jAudioBtn" onclick="jAudioToggle()" aria-label="Play or pause chanting"><i class="ti ti-player-play" aria-hidden="true"></i> Play</button></div>
@@ -763,7 +787,7 @@ Saṅkalpa
 </div>
 </div>
 <div class="card"><h3>Entries</h3><div id="jList"></div></div>
-<div class="card qb" data-q="japa"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 <section class="screen" id="yojana">
@@ -771,6 +795,7 @@ Saṅkalpa
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
 <div><div class="brand" style="font-size:24px">Yojanā</div><div class="muted">Gems and practical plans</div></div>
 </div>
+<div class="card qb" data-q="yojana"><p class="qt"></p><p class="qr"></p></div>
 <div class="card">
 <input type="text" id="ySearch" placeholder="Search gems, plans, references, tags" aria-label="Search Yojanā" oninput="renderYojana()" style="margin-bottom:8px">
 <button class="chip" id="yFavBtn" onclick="toggleYFavOnly()"><i class="ti ti-star" aria-hidden="true"></i> Favourites only</button>
@@ -799,7 +824,7 @@ Saṅkalpa
 </div>
 </div>
 <div id="yList"></div>
-<div class="card qb" data-q="yojana"><p class="qt"></p><p class="qr"></p></div>
+
 </section>
 
 </div>
@@ -1609,12 +1634,19 @@ $('astatus').textContent='';
 renderArtha();
 }
 function buildChips(container,items,excluded,label,redraw){
+const wasOpen=!!(container.querySelector('details')||{}).open;
 container.innerHTML='';
-container.appendChild(el('button',{class:'chip'+(excluded.size===0?' on':''),onclick:()=>{excluded.clear();redraw()}},'All'));
-items.forEach(it=>{
-const on=!excluded.has(it);
-container.appendChild(el('button',{class:'chip'+(on?' on':''),onclick:()=>{excluded.has(it)?excluded.delete(it):excluded.add(it);redraw()}},label(it)));
-});
+const n=items.length,off=items.filter(it=>excluded.has(it)).length,on=n-off;
+const txt=n===0?'None yet':on===n?'All':on===0?'None':on+' of '+n+' selected';
+const det=el('details',{class:'msel-box'});
+det.open=wasOpen;
+det.appendChild(el('summary',{class:'msel-sum'},el('span',{text:txt}),el('i',{class:'ti ti-chevron-down','aria-hidden':'true'})));
+const list=el('div',{class:'msel-list'});
+const row=(text,checked,fn)=>{const cb=el('input',{type:'checkbox'});cb.checked=checked;cb.onchange=()=>fn(cb.checked);return el('label',{class:'msel-item'},cb,el('span',{text:text}))};
+list.appendChild(row('Select all',n>0&&on===n,c=>{if(c)excluded.clear();else items.forEach(it=>excluded.add(it));redraw()}));
+items.forEach(it=>list.appendChild(row(label(it),!excluded.has(it),c=>{c?excluded.delete(it):excluded.add(it);redraw()})));
+det.appendChild(list);
+container.appendChild(det);
 }
 function makeCharts(){
 if(charts.pie)return;
@@ -2680,8 +2712,7 @@ const c=document.createElement('canvas');c.width=src.width;c.height=src.height;
 const x=c.getContext('2d');x.fillStyle='#FFFFFF';x.fillRect(0,0,c.width,c.height);x.drawImage(src,0,0);
 return {data:c.toDataURL('image/png'),w:src.width,h:src.height};
 }
-async function exportReportPdf(){
-if(typeof Chart==='undefined'||!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
+async function buildReportPdf(){
 renderReport();
 await new Promise(r=>setTimeout(r,300));
 await document.fonts.ready;
@@ -2706,6 +2737,11 @@ const m=monthSel();
 addImg(txt('Samīkṣā','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
 addImg(txt('Report · '+monthLabel(m),'700 14px Nunito, Arial, sans-serif',14,'#8A7564'),30);
 y+=8;
+document.querySelectorAll('#rpStats .stat').forEach(st=>{
+const line=st.querySelector('span').textContent+': '+st.querySelector('b').textContent;
+addImg(txt(line,'600 14px Nunito, Arial, sans-serif',14,'#4A3524'),24);
+});
+y+=8;
 const sections=[['rpT_japa','rpJapa'],['rpT_sleep','rpSleep'],['rpT_sadhana','rpSadhana'],['rpT_niyama','rpNiyama'],['rpT_spend','rpSpend'],['rpT_dana','rpDana'],['rpT_darshan','rpDarshan']];
 for(const [tid,cid] of sections){
 const t=txt($(tid).textContent,'700 15px Nunito, Arial, sans-serif',15,'#4A3524');
@@ -2714,9 +2750,26 @@ addImg(t,30);
 addImg(chartPng(cid),260);
 y+=12;
 }
-const name='Samiksha-Report-'+m+'.pdf';
+return {doc,name:'Samiksha-Report-'+m+'.pdf'};
+}
+async function exportReportPdf(){
+if(typeof Chart==='undefined'||!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
+const {doc,name}=await buildReportPdf();
 doc.save(name);
 toast('PDF saved in your default downloads folder: '+name);
+}
+async function shareReportWhatsApp(){
+if(typeof Chart==='undefined'||!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
+toast('Preparing the report…');
+const {doc,name}=await buildReportPdf();
+const file=new File([doc.output('blob')],name,{type:'application/pdf'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+try{await navigator.share({files:[file],title:name,text:'Samīkṣā report · '+monthLabel(monthSel())})}
+catch(e){if(e&&e.name!=='AbortError')toast('Sharing did not work. Use Export PDF, then attach the file in WhatsApp.')}
+return;
+}
+doc.save(name);
+toast('File sharing is not available here. The PDF was saved; attach it in WhatsApp from Downloads.');
 }
 
 /* Server connection: set these once the services in the setup instructions are ready */
@@ -2761,6 +2814,17 @@ qt.textContent='“'+q.text+'”';
 qr.textContent='— '+(q.author||'Śrīla Prabhupāda')+(q.reference?', '+q.reference:'');
 });
 }
+
+/* Quotes: rotate every 10 seconds, or on swipe */
+let quoteTimer=null,qSwipe=null;
+function quoteStep(d){
+Object.keys(quotePos).forEach(m=>{const n=quoteShown.filter(q=>q.module===m).length;if(n>1)quotePos[m]=(((quotePos[m]||0)+d)%n+n)%n});
+renderQuoteBanners();
+}
+function startQuoteTimer(){clearInterval(quoteTimer);quoteTimer=setInterval(()=>quoteStep(1),10000)}
+document.addEventListener('pointerdown',e=>{const b=e.target.closest&&e.target.closest('.qb[data-q]');if(b)qSwipe={x:e.clientX};},{passive:true});
+document.addEventListener('pointerup',e=>{if(!qSwipe)return;const dx=e.clientX-qSwipe.x;qSwipe=null;if(Math.abs(dx)>40){quoteStep(dx<0?1:-1);startQuoteTimer()}},{passive:true});
+document.addEventListener('pointercancel',()=>{qSwipe=null},{passive:true});
 
 /* Feedback: sent by the web app, never directly from the phone */
 let fbSending=false,fbPending=null;
@@ -2898,6 +2962,7 @@ $('jDate').value=todayStr;
 $('yDate').value=todayStr;
 migrateDarshanPhotos();
 pickQuotes();
+startQuoteTimer();
 renderYSections();
 renderHomeStats();
 renderUpcoming();

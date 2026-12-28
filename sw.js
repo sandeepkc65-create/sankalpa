@@ -1,4 +1,4 @@
-const CACHE = 'sankalpa-v18';
+const CACHE = 'sankalpa-v19';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {
