@@ -211,6 +211,13 @@ details summary{font-size:16px;font-weight:700;color:var(--o);cursor:pointer}
 .msel-list{position:absolute;z-index:20;left:0;right:0;top:100%;margin-top:4px;background:var(--sf);border:1px solid var(--ob);border-radius:12px;box-shadow:var(--shadow);padding:6px;max-height:260px;overflow:auto}
 .msel-item{display:flex;align-items:center;gap:10px;padding:8px 6px;font-size:14px;cursor:pointer}
 .msel-item input{width:18px;height:18px;accent-color:var(--o)}
+.jsum{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 4px;font-weight:600;border-bottom:1px dashed var(--line)}
+.jsum::-webkit-details-marker{display:none}
+.jsum small{margin-left:auto}
+.jsum::after{content:'';width:7px;height:7px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .2s;flex-shrink:0;margin-left:6px}
+.jgrp[open]>.jsum::after{transform:rotate(225deg)}
+.jmonth{margin-left:8px}
+#jList{max-height:420px;overflow-y:auto;padding-right:4px}
 .bead-wrap{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 12px}
 .bead-row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%}
 .bead-row .bead{grid-column:2}
@@ -439,7 +446,7 @@ Saṅkalpa
 <div class="stat"><span>Temples visited</span><b id="dsTemples" style="font-size:17px">0</b></div>
 <div class="stat"><span>All visits</span><b id="dsTotal" style="font-size:17px">0</b></div>
 </div>
-<div class="card"><h3>Visit history</h3><div id="dsList"></div></div>
+<div class="card"><h3>Visit history</h3><div class="btns"><button class="solid" onclick="exportDarshanPdf()"><i class="ti ti-file-type-pdf" aria-hidden="true"></i> Save PDF report</button></div><div id="dsList"></div></div>
 
 </section>
 
@@ -616,14 +623,6 @@ Saṅkalpa
 <div><div class="brand" style="font-size:24px">Artha</div><div class="muted">Wealth</div></div>
 </div>
 <div class="card qb" data-q="wealth"><p class="qt"></p><p class="qr"></p></div>
-<details class="card acc" open>
-<summary><h3>Common filter</h3></summary>
-<p class="muted">Applies to the totals, merchants and both charts. Tick or untick to include or leave out.</p>
-<div class="msel-row"><span class="muted">Months</span><div id="cMonths" class="msel-wrap"></div></div>
-<div class="msel-row"><span class="muted">Categories</span><div id="cCats" class="msel-wrap"></div></div>
-</details>
-
-
 <details class="card acc">
 <summary><h3>Statement files</h3></summary>
 <p class="muted">Choose Excel (.xlsx) or CSV files. Data is saved on this phone. Duplicates are skipped when you import the same file again.</p>
@@ -634,6 +633,15 @@ Saṅkalpa
 </div>
 <p class="muted" id="astatus" style="margin-top:10px"></p>
 </details>
+<details class="card acc" open>
+<summary><h3>Common filter</h3></summary>
+<p class="muted">Applies to the totals, merchants and both charts. Tick or untick to include or leave out.</p>
+<div class="msel-row"><span class="muted">Months</span><div id="cMonths" class="msel-wrap"></div></div>
+<div class="msel-row"><span class="muted">Categories</span><div id="cCats" class="msel-wrap"></div></div>
+</details>
+
+
+
 
 <div class="card" id="aEmpty" style="display:none">
 <div class="empty">No transactions yet. Choose your files above.</div>
@@ -646,6 +654,7 @@ Saṅkalpa
 <div class="stat"><span>Net</span><b id="sNet">₹0</b></div>
 </div>
 <p class="muted" id="aCount" style="margin:-4px 2px 12px"></p>
+<div class="btns"><button class="solid" onclick="shareArthaWhatsApp()"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Share on WhatsApp</button></div>
 
 <details class="card acc">
 <summary><h3>This month</h3></summary>
@@ -917,10 +926,10 @@ Saṅkalpa
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}
 
-const CATS=['Food','Groceries','Transport','Shopping','Bills','Health','Entertainment','Donations','Other'];
-const COLORS=['#C2661A','#E9A24A','#C9A24A','#7A9E6B','#5B7FA6','#8E5A9E','#B5523B','#3F8C80','#A89A8A'];
+const CATS=['Food','Groceries','Transport','Shopping','Bills','Health','Entertainment','Donations','Other','Rent','Milk products','Fruits and vegetables','Flowers'];
+const COLORS=['#C2661A','#E9A24A','#C9A24A','#7A9E6B','#5B7FA6','#8E5A9E','#B5523B','#3F8C80','#A89A8A','#6D597A','#E8D9B5','#6BAA4B','#E76F9B'];
 const EMOJIS=['😊','🙏','🌸','✨','💪','🌼','😌','🙂','❤️','🌞','🕉️','🌿'];
-const DEFAULT_RULES=[['auto','Transport'],['metro','Transport'],['bus to','Transport'],['bus from','Transport'],['bus 🚌','Transport'],['cab','Transport'],['train','Transport'],['coolie','Transport'],['van fees','Transport'],['food court','Food'],['lunch','Food'],['dinner','Food'],['dosa','Food'],['restaurant','Food'],['cafe','Food'],['zomato','Food'],['swiggy','Food'],['hotel','Food'],['sattvam','Food'],['samron','Food'],['amritam','Food'],['paakashaale','Food'],['saravana','Food'],['tea for','Food'],['cool drinks','Food'],['doughnut','Food'],['chocolate','Food'],['lollipop','Food'],['ice 🍦','Food'],['candy','Food'],['sweet','Food'],['cake','Food'],['juice','Food'],['biscuits','Food'],['meat stall','Food'],['medicine','Health'],['tablet','Health'],['dolo','Health'],['dart','Health'],['solvin','Health'],['ointment','Health'],['hospital','Health'],['syrup','Health'],['tonic','Health'],['ayurvedic','Health'],['water bill','Bills'],['bescom','Bills'],['electricity','Bills'],['jio','Bills'],['recharge','Bills'],['fibernet','Bills'],['internet','Bills'],['house rent','Bills'],['house planning','Bills'],['e-khata','Bills'],['gas','Bills'],['school fees','Bills'],['shopping','Shopping'],['amazon','Shopping'],['flipkart','Shopping'],['myntra','Shopping'],['dhoti','Shopping'],['kurta','Shopping'],['saree','Shopping'],['iron ','Shopping'],['cloth','Shopping'],['slipper','Shopping'],['chappal','Shopping'],['coupon','Shopping'],['diaper','Shopping'],['soap','Shopping'],['detergent','Shopping'],['body wash','Shopping'],['toy','Shopping'],['bag','Shopping'],['photo','Shopping'],['printout','Shopping'],['stationary','Shopping'],['sewing','Shopping'],['thread','Shopping'],['machine stand','Shopping'],['repair','Shopping'],['mixer','Shopping'],['earphone','Shopping'],['ear phones','Shopping'],['luggage','Shopping'],['keychain','Shopping'],['calendar','Shopping'],['camera','Shopping'],['gun','Shopping'],['bottle','Shopping'],['haircut','Shopping'],['cotton','Shopping'],['heater','Shopping'],['gift','Shopping'],['offering','Donations'],['seva','Donations'],['prasad','Donations'],['iskcon','Donations'],['temple','Donations'],['mandir','Donations'],['matha','Donations'],['dhama','Donations'],['dwara','Donations'],['vigraha','Donations'],['yajna','Donations'],['annadana','Donations'],['sankalp','Donations'],['patron','Donations'],['tolc','Donations'],['flower','Donations'],['tulasi','Donations'],['gopi chandan','Donations'],['ghee lamp','Donations'],['sakshi mala','Donations'],['spiritual','Donations'],['gulkand','Groceries'],['srirangapattana','Entertainment'],['milk','Groceries'],['curd','Groceries'],['paneer','Groceries'],['ghee','Groceries'],['fruit','Groceries'],['banana','Groceries'],['apple','Groceries'],['mango','Groceries'],['orange','Groceries'],['pomegranate','Groceries'],['jack','Groceries'],['jaggery','Groceries'],['vegetable','Groceries'],['soppu','Groceries'],['coconut','Groceries'],['rice','Groceries'],['ragi','Groceries'],['mill (ragi)','Groceries'],['sugar','Groceries'],['balekai','Groceries'],['zepto','Groceries'],['ekart','Groceries'],['gramrajya','Groceries'],['grocer','Groceries'],['bushara','Groceries'],['oil','Groceries'],['ginger','Groceries'],['rose water','Groceries'],['organic','Groceries'],['trip','Entertainment'],['sports','Entertainment'],['movie','Entertainment'],['fun fiesta','Entertainment']];
+const DEFAULT_RULES=[['auto','Transport'],['metro','Transport'],['bus to','Transport'],['bus from','Transport'],['bus 🚌','Transport'],['cab','Transport'],['train','Transport'],['coolie','Transport'],['van fees','Transport'],['food court','Food'],['lunch','Food'],['dinner','Food'],['dosa','Food'],['restaurant','Food'],['cafe','Food'],['zomato','Food'],['swiggy','Food'],['hotel','Food'],['sattvam','Food'],['samron','Food'],['amritam','Food'],['paakashaale','Food'],['saravana','Food'],['tea for','Food'],['cool drinks','Food'],['doughnut','Food'],['chocolate','Food'],['lollipop','Food'],['ice 🍦','Food'],['candy','Food'],['sweet','Food'],['cake','Food'],['juice','Food'],['biscuits','Food'],['meat stall','Food'],['medicine','Health'],['tablet','Health'],['dolo','Health'],['dart','Health'],['solvin','Health'],['ointment','Health'],['hospital','Health'],['syrup','Health'],['tonic','Health'],['ayurvedic','Health'],['water bill','Bills'],['bescom','Bills'],['electricity','Bills'],['jio','Bills'],['recharge','Bills'],['fibernet','Bills'],['internet','Bills'],['house rent','Rent'],['house planning','Bills'],['e-khata','Bills'],['gas','Bills'],['school fees','Bills'],['shopping','Shopping'],['amazon','Shopping'],['flipkart','Shopping'],['myntra','Shopping'],['dhoti','Shopping'],['kurta','Shopping'],['saree','Shopping'],['iron ','Shopping'],['cloth','Shopping'],['slipper','Shopping'],['chappal','Shopping'],['coupon','Shopping'],['diaper','Shopping'],['soap','Shopping'],['detergent','Shopping'],['body wash','Shopping'],['toy','Shopping'],['bag','Shopping'],['photo','Shopping'],['printout','Shopping'],['stationary','Shopping'],['sewing','Shopping'],['thread','Shopping'],['machine stand','Shopping'],['repair','Shopping'],['mixer','Shopping'],['earphone','Shopping'],['ear phones','Shopping'],['luggage','Shopping'],['keychain','Shopping'],['calendar','Shopping'],['camera','Shopping'],['gun','Shopping'],['bottle','Shopping'],['haircut','Shopping'],['cotton','Shopping'],['heater','Shopping'],['gift','Shopping'],['offering','Donations'],['seva','Donations'],['prasad','Donations'],['iskcon','Donations'],['temple','Donations'],['mandir','Donations'],['matha','Donations'],['dhama','Donations'],['dwara','Donations'],['vigraha','Donations'],['yajna','Donations'],['annadana','Donations'],['sankalp','Donations'],['patron','Donations'],['tolc','Donations'],['flower','Flowers'],['tulasi','Donations'],['gopi chandan','Donations'],['ghee lamp','Donations'],['sakshi mala','Donations'],['spiritual','Donations'],['gulkand','Groceries'],['srirangapattana','Entertainment'],['butter','Milk products'],['milk','Milk products'],['curd','Milk products'],['paneer','Milk products'],['ghee','Milk products'],['fruit','Fruits and vegetables'],['banana','Fruits and vegetables'],['apple','Fruits and vegetables'],['mango','Fruits and vegetables'],['orange','Fruits and vegetables'],['pomegranate','Fruits and vegetables'],['jack','Fruits and vegetables'],['jaggery','Groceries'],['vegetable','Fruits and vegetables'],['soppu','Fruits and vegetables'],['coconut oil','Groceries'],['coconut','Fruits and vegetables'],['rice','Groceries'],['ragi','Groceries'],['mill (ragi)','Groceries'],['sugar','Groceries'],['balekai','Groceries'],['zepto','Groceries'],['ekart','Groceries'],['gramrajya','Groceries'],['grocer','Groceries'],['bushara','Groceries'],['oil','Groceries'],['ginger','Fruits and vegetables'],['rose water','Groceries'],['organic','Groceries'],['trip','Entertainment'],['sports','Entertainment'],['movie','Entertainment'],['fun fiesta','Entertainment']];
 
 const LS={
 get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},
@@ -1003,6 +1012,7 @@ mindmap:()=>loadMindMaps()
 };
 const navMap={home:'home',japa:'japa',artha:'artha',notes:'notes',notesFolder:'notes',notesPage:'notes',todo:'todo'};
 function go(id){
+refreshDateDefaults();
 document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
 document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on',b.dataset.nav===navMap[id]));
 window.scrollTo(0,0);
@@ -1707,6 +1717,15 @@ top.forEach(g=>box.appendChild(el('div',{class:'lrow',style:'cursor:default'},
 el('div',{class:'lmain'},el('div',{class:'lt',text:g.name}),el('div',{class:'ls',text:g.count+(g.count===1?' transaction':' transactions')})),
 el('div',{class:'amt',text:money(g.total)}))));
 }
+const NEW_CATS=['Rent','Milk products','Fruits and vegetables','Flowers'];
+function defaultCat(desc){const d=(desc||'').toLowerCase();for(const [kw,c] of DEFAULT_RULES){if(d.includes(kw))return c}return 'Other'}
+function migrateCats(){
+if(localStorage.getItem('sankalpa-cat-v2'))return;
+let n=0;
+expenses.forEach(e=>{if(e.type==='expense'&&['Groceries','Bills','Donations','Other'].includes(e.cat)){const c=defaultCat(e.desc);if(NEW_CATS.includes(c)&&c!==e.cat){e.cat=c;n++}}});
+if(n)LS.set('sankalpa-expenses',expenses.map(e=>({...e,date:e.date.toISOString()})));
+localStorage.setItem('sankalpa-cat-v2','1');
+}
 function renderArtha(){
 const A=artha;
 const months=[...new Set(expenses.map(e=>monthKey(e.date)))].sort();
@@ -1859,6 +1878,7 @@ renderJapa();
 toast('Entry saved');
 }
 function deleteJapa(id){japa=japa.filter(x=>x.id!==id);saveJapa();renderJapa()}
+const jOpen={};
 function renderJapa(){
 renderBeads();
 const t=jTarget();
@@ -1904,12 +1924,32 @@ cal.appendChild(el('button',{class:cls,title:r?r+' rounds':'',onclick:()=>{$('jD
 const list=$('jList');
 list.innerHTML='';
 if(!japa.length){list.appendChild(el('div',{class:'empty',text:'No entries yet.'}));return}
-[...japa].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).forEach(x=>{
-list.appendChild(el('div',{class:'lrow',style:'cursor:default'},
+const nowY=String(new Date().getFullYear()),nowM=ymd(new Date()).slice(0,7);
+const byYear={};
+[...japa].sort((a,b)=>b.date.localeCompare(a.date)).forEach(x=>{const y=x.date.slice(0,4),m=x.date.slice(0,7);byYear[y]=byYear[y]||{};(byYear[y][m]=byYear[y][m]||[]).push(x)});
+Object.keys(byYear).sort().reverse().forEach(y=>{
+const months=byYear[y];
+const mKeys=Object.keys(months).sort().reverse();
+const yKey='y'+y;
+const yd=el('details',{class:'jgrp'});
+yd.open=(yKey in jOpen)?jOpen[yKey]:(y===nowY);
+yd.addEventListener('toggle',()=>{jOpen[yKey]=yd.open});
+yd.appendChild(el('summary',{class:'jsum'},el('span',{text:y}),el('small',{class:'muted',text:sum(mKeys.flatMap(k=>months[k]),x=>x.rounds)+' rounds'})));
+mKeys.forEach(mk=>{
+const xs=months[mk];
+const mKey='m'+mk;
+const md=el('details',{class:'jgrp jmonth'});
+md.open=(mKey in jOpen)?jOpen[mKey]:(mk===nowM);
+md.addEventListener('toggle',()=>{jOpen[mKey]=md.open});
+md.appendChild(el('summary',{class:'jsum'},el('span',{text:monthLabel(mk)}),el('small',{class:'muted',text:sum(xs,x=>x.rounds)+' rounds'})));
+xs.forEach(x=>md.appendChild(el('div',{class:'lrow',style:'cursor:default'},
 el('div',{class:'evd'},el('b',{text:String(parseYmd(x.date).getDate())}),el('span',{text:parseYmd(x.date).toLocaleDateString('en-US',{month:'short'})})),
 el('div',{class:'lmain'},el('div',{class:'lt',text:x.rounds+' rounds · '+x.quality+(x.auto?' (quick log)':'')}),el('div',{class:'ls',text:fmtDate(parseYmd(x.date))})),
 el('button',{class:'del','aria-label':'Delete entry',onclick:()=>deleteJapa(x.id)},el('i',{class:'ti ti-x','aria-hidden':'true'}))
-));
+)));
+yd.appendChild(md);
+});
+list.appendChild(yd);
 });
 }
 
@@ -2488,7 +2528,7 @@ el('div',{class:'tt',text:x.temple}),
 el('div',{class:'tmeta',text:[x.place,fmtDate(parseYmd(x.date))].filter(Boolean).join(' · ')}),
 x.occasion?el('span',{class:'tag',text:x.occasion}):null,
 x.reflection?el('div',{class:'ytext',style:'margin-top:6px',text:x.reflection}):null),
-el('button',{class:'del','aria-label':'Delete visit',onclick:()=>dsDel(x.id)},el('i',{class:'ti ti-x','aria-hidden':'true'}))));
+el('button',{class:'del','aria-label':'Delete visit',onclick:()=>askConfirm('Delete this visit from your history? This cannot be undone.','Delete',()=>dsDel(x.id))},el('i',{class:'ti ti-x','aria-hidden':'true'}))));
 });
 }
 
@@ -2516,8 +2556,9 @@ const nv=niyama[today];
 $('shNiyama').textContent=nv==='yes'?'Followed':(nv==='no'?'Not followed':'Not marked');
 $('shReading').textContent=sum(sadhanaData.filter(x=>x.date===today&&x.type==='reading'),x=>x.minutes)+' min';
 $('shSeva').textContent=sum(sadhanaData.filter(x=>inWeek(x.date)&&x.type==='seva'),x=>x.minutes)+' min';
-const n=nidraData.find(x=>x.date===today);
-$('shSleep').textContent=n?nidraHours(n).toFixed(1)+' h':'Not logged';
+const yest=ymd(addDays(new Date(),-1));
+const n=nidraData.find(x=>x.date===today)||nidraData.find(x=>x.date===yest);
+$('shSleep').textContent=n?nidraHours(n).toFixed(1)+' h'+(n.date===today?'':' (wake-up '+fmtDate(parseYmd(n.date))+')'):'Not logged';
 $('shDarshan').textContent=darshanData.filter(x=>x.date.slice(0,4)===today.slice(0,4)).length+' this year';
 
 const wk=$('shWeek');
@@ -2815,6 +2856,122 @@ qr.textContent='— '+(q.author||'Śrīla Prabhupāda')+(q.reference?', '+q.refe
 });
 }
 
+/* Confirmation pop-up */
+function askConfirm(msg,yesText,onYes){
+const ov=el('div',{class:'evov',onclick:e=>{if(e.target===ov)ov.remove()}},
+ el('div',{class:'evbox'},
+  el('p',{text:msg,style:'margin:0 0 14px'}),
+  el('div',{class:'rowh'},
+   el('button',{text:'Cancel',onclick:()=>ov.remove()}),
+   el('button',{class:'solid',text:yesText,onclick:()=>{ov.remove();onYes()}}))));
+document.body.appendChild(ov);
+}
+/* Date fields follow the day when the app is left open past midnight */
+let lastTodayStr=ymd(new Date());
+function refreshDateDefaults(){
+const t=ymd(new Date());
+if(t===lastTodayStr)return;
+['cDate','nzDate','dsDate','shDate','dDate','jDate','yDate'].forEach(id=>{const e=$(id);if(e&&(!e.value||e.value===lastTodayStr))e.value=t});
+lastTodayStr=t;
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshDateDefaults()});
+
+/* Shared PDF text helper: each piece of text is drawn as an image so Sanskrit diacritics survive */
+function pdfTxt(text,font,size,color){
+const m=document.createElement('canvas').getContext('2d');m.font=font;
+const w=Math.ceil(m.measureText(text).width)+6,h=Math.ceil(size*1.7),s=2;
+const c=document.createElement('canvas');c.width=w*s;c.height=h*s;
+const x=c.getContext('2d');x.scale(s,s);x.font=font;x.fillStyle=color;x.textBaseline='top';x.fillText(text,3,size*0.3);
+return {data:c.toDataURL('image/png'),w:w,h:h};
+}
+
+/* Darshan: visit history table PDF */
+async function exportDarshanPdf(){
+if(!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
+if(!darshanData.length){toast('No visits to export yet');return}
+await document.fonts.ready;
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+const PH=842,M=40,CW=595-2*M;
+const mctx=document.createElement('canvas').getContext('2d');
+const wrapLines=(text,font,maxW)=>{
+mctx.font=font;const words=String(text||'').split(/\s+/).filter(Boolean);const out=[];let line='';
+words.forEach(w=>{const t=line?line+' '+w:w;if(mctx.measureText(t).width<=maxW)line=t;else{if(line)out.push(line);line=w}});
+if(line)out.push(line);return out.length?out:[''];
+};
+const cols=[{h:'Date',w:68},{h:'Temple',w:118},{h:'Place',w:100},{h:'Occasion',w:87},{h:'Reflection',w:CW-373}];
+const BODY='400 10px Nunito, Arial, sans-serif',HEAD='700 10px Nunito, Arial, sans-serif';
+let y=M;
+const drawImg=(img,x,yy)=>doc.addImage(img.data,'PNG',x,yy,img.w,img.h);
+const drawHead=()=>{
+doc.setFillColor(194,102,26);doc.rect(M,y,CW,18,'F');
+let x=M;cols.forEach(c=>{drawImg(pdfTxt(c.h,HEAD,10,'#FFFFFF'),x+4,y+3);x+=c.w});y+=18;
+};
+drawImg(pdfTxt('Darśana · Visit history','600 26px "Cormorant Garamond", Georgia, serif',26,'#C2661A'),M,y);y+=34;
+drawImg(pdfTxt('All visits: '+darshanData.length+' · Generated '+fmtDate(new Date()),'700 12px Nunito, Arial, sans-serif',12,'#8A7564'),M,y);y+=20;
+drawHead();
+const rows=[...darshanData].sort((a,b)=>a.date.localeCompare(b.date));
+rows.forEach((x,i)=>{
+const vals=[fmtDate(parseYmd(x.date)),x.temple||'',x.place||'',x.occasion||'',x.reflection||''];
+const cells=vals.map((v,ci)=>wrapLines(v,BODY,cols[ci].w-8));
+const lines=Math.max(...cells.map(c=>c.length));
+const h=lines*12+8;
+if(y+h>PH-M){doc.addPage();y=M;drawHead()}
+if(i%2===0){doc.setFillColor(251,243,228);doc.rect(M,y,CW,h,'F')}
+let cx=M;
+cells.forEach((c,ci)=>{c.forEach((ln,li)=>drawImg(pdfTxt(ln,BODY,10,'#4A3524'),cx+4,y+4+li*12));cx+=cols[ci].w});
+y+=h;
+});
+const name='Darshan-Visit-History-'+ymd(new Date())+'.pdf';
+doc.save(name);
+toast('PDF saved in your default downloads folder: '+name);
+}
+
+/* Artha: report PDF and WhatsApp share */
+async function buildArthaPdf(){
+const dets=['pie','bar'].map(id=>$(id)&&$(id).closest('details')).filter(Boolean);
+const was=dets.map(d=>d.open);
+dets.forEach(d=>d.open=true);
+renderArtha();
+await new Promise(r=>setTimeout(r,500));
+await document.fonts.ready;
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+const PH=842,M=40,CW=595-2*M;
+let y=M;
+const ensure=h=>{if(y+h>PH-M){doc.addPage();y=M}};
+const addImg=(img,maxH)=>{let k=Math.min(1,CW/img.w);if(img.h*k>maxH)k=maxH/img.h;const w=img.w*k,h=img.h*k;ensure(h);doc.addImage(img.data,'PNG',M,y,w,h);y+=h+8};
+const pick=id=>{const t=$(id)&&$(id).querySelector('.msel-sum span');return t?t.textContent:''};
+const filt='Months: '+pick('cMonths')+' · Categories: '+pick('cCats');
+addImg(pdfTxt('Artha','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
+addImg(pdfTxt('Wealth report · '+filt,'700 12px Nunito, Arial, sans-serif',12,'#8A7564'),30);
+y+=8;
+document.querySelectorAll('#artha .stats .stat').forEach(st=>{
+addImg(pdfTxt(st.querySelector('span').textContent+': '+st.querySelector('b').textContent,'600 14px Nunito, Arial, sans-serif',14,'#4A3524'),24);
+});
+const mc=($('mCompare')||{}).textContent;
+if(mc)addImg(pdfTxt(mc,'400 12px Nunito, Arial, sans-serif',12,'#4A3524'),30);
+y+=8;
+addImg(pdfTxt('Spending by category','700 15px Nunito, Arial, sans-serif',15,'#4A3524'),30);
+addImg(chartPng('pie'),260);
+y+=12;
+addImg(pdfTxt('Spending by month','700 15px Nunito, Arial, sans-serif',15,'#4A3524'),30);
+addImg(chartPng('bar'),260);
+dets.forEach((d,i)=>d.open=was[i]);
+return {doc,name:'Artha-Wealth-Report-'+ymd(new Date())+'.pdf'};
+}
+async function shareArthaWhatsApp(){
+if(typeof Chart==='undefined'||!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
+toast('Preparing the Artha report…');
+const {doc,name}=await buildArthaPdf();
+const file=new File([doc.output('blob')],name,{type:'application/pdf'});
+if(navigator.canShare&&navigator.canShare({files:[file]})){
+try{await navigator.share({files:[file],title:name,text:'Artha wealth report'})}
+catch(e){if(e&&e.name!=='AbortError')toast('Sharing did not work. Please try again.')}
+return;
+}
+doc.save(name);
+toast('File sharing is not available here. The PDF was saved to Downloads.');
+}
+
 /* Quotes: rotate every 10 seconds, or on swipe */
 let quoteTimer=null,qSwipe=null;
 function quoteStep(d){
@@ -2961,6 +3118,7 @@ $('dDate').value=todayStr;
 $('jDate').value=todayStr;
 $('yDate').value=todayStr;
 migrateDarshanPhotos();
+migrateCats();
 pickQuotes();
 startQuoteTimer();
 renderYSections();
