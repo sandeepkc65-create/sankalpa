@@ -8,7 +8,7 @@
  * 4. Deploy > Manage deployments > Edit > New version > Deploy.
  */
 
-const AI_MODEL = 'claude-haiku-5-5';
+const GEMINI_MODEL = 'gemini-3.5-flash-lite';
 
 const AI_SYSTEM = 'You are a humble, caring guide for a practitioner of Krishna consciousness, ' +
   'drawing on the Bhagavad-gītā and the teachings of Śrīla Prabhupāda. ' +
