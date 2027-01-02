@@ -489,6 +489,7 @@ Saṅkalpa
 <textarea id="aiQ" rows="3" placeholder="Type your question…" aria-label="Your question"></textarea>
 <div class="btns"><button class="solid" id="aiBtn" onclick="askGuide()"><i class="ti ti-sparkles" aria-hidden="true"></i> Ask</button></div>
 <div id="aiAns" style="margin-top:12px;white-space:pre-wrap;font-size:15px;line-height:1.55;color:var(--ob)"></div>
+<div class="btns" id="aiSaveRow" style="display:none"><button class="solid" onclick="saveAiToLekha()"><i class="ti ti-device-floppy" aria-hidden="true"></i> Save to Lekha</button></div>
 <p class="muted" id="aiNote" style="margin-top:12px"></p>
 </div>
 </section>
@@ -2937,6 +2938,22 @@ $('aiAdvice').replaceChildren(...coachAdvice(st,streak).map(([h,t])=>el('div',{c
 if(!$('aiChips').childElementCount)AI_SUGGEST.forEach(q=>$('aiChips').appendChild(el('button',{class:'chip',text:q,onclick:()=>{$('aiQ').value=q}})));
 $('aiNote').textContent='Guidance is for reflection. It does not replace a senior devotee or your spiritual master’s instructions.';
 }
+let lastAi=null;
+const GUIDE_BOOK='Mārgadarśana';
+function saveAiToLekha(){
+if(!lastAi){toast('Ask a question first');return}
+let f=notes.find(x=>x.name===GUIDE_BOOK);
+if(!f){f={id:uid(),name:GUIDE_BOOK,pages:[]};notes.push(f)}
+const title=lastAi.q.length>200?lastAi.q.slice(0,197)+'...':lastAi.q;
+const p={id:uid(),title,body:lastAi.a,updated:Date.now()};
+f.pages.push(p);
+saveNotes();
+lastAi=null;
+$('aiSaveRow').style.display='none';
+curFolderId=f.id;curPageId=p.id;
+toast('Saved to Lekha · '+GUIDE_BOOK);
+go('notesPage');
+}
 async function askGuide(){
 const q=$('aiQ').value.trim();
 if(q.length<3){toast('Type your question first');return}
@@ -2944,10 +2961,11 @@ if(q.length>1000){toast('Please keep the question under 1000 characters');return
 const today=new Date();const S=ymd(addDays(today,-29)),E=ymd(today);
 const st=coachStats(S,E);const streak=japaStreak(st.target);
 const out=$('aiAns');const btn=$('aiBtn');
-out.textContent='Thinking…';btn.disabled=true;
+out.textContent='Thinking…';btn.disabled=true;$('aiSaveRow').style.display='none';lastAi=null;
 try{
 const ans=await aiCall({type:'ai',question:q,progress:{window:'last 30 days',japaRounds:st.jRounds,japaTarget:st.target,targetMetDays:st.daysMet,japaStreak:streak,sadhanaMinutes:st.shMin,sadhanaTypes:st.shTypes,averageSleepHours:st.avgSleep,niyamaFollowedDays:st.ny,niyamaMarkedDays:st.nk,darshanVisits:st.dv,danaEntries:st.danaCount},advice:coachAdvice(st,streak).map(a=>a[1])},30000);
 out.textContent=ans||'No answer was received. Please try again.';
+if(ans){lastAi={q,a:ans};$('aiSaveRow').style.display='flex'}
 }catch(e){
 out.textContent=e.message==='not-connected'?AI_SETUP_MSG:e.name==='AbortError'?'The AI service took too long to answer. Please try again.':e.message==='bad-reply'?'The AI service is not set up yet: the server did not return an answer. Check the Apps Script setup (see the setup steps).':e.message==='Failed to fetch'?'Could not reach the AI service. Check your connection and try again.':'The AI service said: '+e.message;
 }finally{btn.disabled=false}
