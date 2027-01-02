@@ -3077,7 +3077,12 @@ const j=await r.json();
 if(j&&Array.isArray(j.quotes)&&j.quotes.length){list=j.quotes;LS.set('sankalpa-quotes-cache',list)}
 }catch(e){}
 }
-return (Array.isArray(list)&&list.length?list:QUOTE_FALLBACK).filter(q=>q&&q.text&&q.active!==false);
+return (Array.isArray(list)&&list.length?list:QUOTE_FALLBACK).filter(q=>q&&q.text&&q.active!==false).map(q=>({...q,module:quoteKey(q.module)}));
+}
+function quoteKey(m){
+const k=String(m||'').trim().toLowerCase();
+const alias={artha:'wealth',todo:'karya','karya suchi':'karya',notes:'lekha',sleep:'nidra',charity:'dana',temple:'darshan',darsana:'darshan','darśana':'darshan',sadhana:'sadhana','sādhanā':'sadhana',japa:'japa',yojana:'yojana',report:'report',mindmap:'mindmap',calendar:'calendar',niyama:'niyama','lekhā':'lekha','nidrā':'nidra','dāna':'dana'};
+return alias[k]||k;
 }
 async function pickQuotes(){
 const all=await fetchQuotes();
