@@ -231,6 +231,31 @@ details summary{font-size:16px;font-weight:700;color:var(--o);cursor:pointer}
 .marq-track span::after{content:'✦';margin-left:48px;color:#e08a1e}
 @keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.marq-track{animation:none}}
+/* ===== GLOSSY 3D THEME (start) — delete this block to revert ===== */
+/* All colours come from the active theme variables, so every theme and the burger menu follow it. */
+:root{--gHi:color-mix(in srgb,var(--o) 45%,#fff);--gLo:color-mix(in srgb,var(--o) 70%,#000);--gEdge:color-mix(in srgb,var(--o) 35%,var(--line))}
+body{background:radial-gradient(circle at 30% 0%,var(--card),var(--ivory) 75%) fixed}
+.card,.stat,.qa div,.wide,.ycard,.qb{background:linear-gradient(180deg,var(--card) 0%,var(--ol) 100%);box-shadow:0 8px 16px rgba(0,0,0,.12),inset 0 1px 0 rgba(255,255,255,.5);border-color:var(--gEdge)}
+.tile{background:linear-gradient(160deg,var(--gHi) 0%,var(--o) 48%,var(--gLo) 100%);border:1px solid var(--gEdge);box-shadow:0 10px 18px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.4),inset 0 -6px 10px rgba(0,0,0,.25);position:relative;overflow:hidden}
+.tile::before{content:'';position:absolute;left:8px;right:8px;top:6px;height:42%;border-radius:14px 14px 40px 40px;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0));pointer-events:none}
+.tile .ic{background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.1));box-shadow:0 3px 6px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.5)}
+.tile .ic i,.tile b{color:var(--onacc);text-shadow:0 2px 3px rgba(0,0,0,.35)}
+.tile span{color:var(--onacc);opacity:.9}
+.intent{background:linear-gradient(160deg,var(--gHi) 0%,var(--o) 55%,var(--gLo) 100%);color:var(--onacc);box-shadow:0 12px 20px rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.4)}
+.plus{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.08));box-shadow:0 3px 6px rgba(0,0,0,.3)}
+.plus i{color:var(--onacc)}
+.wide .ic{background:radial-gradient(circle at 35% 28%,var(--gHi) 0%,var(--o) 45%,var(--gLo) 100%);box-shadow:0 6px 12px rgba(0,0,0,.3),inset 0 2px 0 rgba(255,255,255,.4)}
+.wide .ic i{color:var(--onacc)}
+button{background:linear-gradient(180deg,var(--card),var(--ol));color:var(--o);border-color:var(--gEdge);box-shadow:0 4px 8px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.5)}
+button.solid,button.chip.on,.label{background:linear-gradient(180deg,var(--gHi),var(--gLo));color:var(--onacc);border-color:var(--gLo);box-shadow:0 4px 8px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.4)}
+.bnav{background:linear-gradient(180deg,var(--card),var(--ol));box-shadow:0 -6px 16px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.4)}
+.bnav button.on{background:radial-gradient(circle at 35% 30%,var(--gHi),var(--o) 60%,var(--gLo));color:var(--onacc);box-shadow:0 4px 8px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.4)}
+.bnav button.on i{color:var(--onacc)}
+.bead{background:radial-gradient(circle at 35% 28%,var(--gHi) 0%,var(--o) 42%,var(--gLo) 100%);color:var(--onacc);box-shadow:0 12px 20px rgba(0,0,0,.35),0 0 0 6px var(--ol),inset 0 -8px 12px rgba(0,0,0,.3),inset 0 6px 10px rgba(255,255,255,.35);text-shadow:0 2px 3px rgba(0,0,0,.4)}
+.marq{background:linear-gradient(180deg,var(--card),var(--ol));border:1px solid var(--gEdge);box-shadow:0 6px 12px rgba(0,0,0,.15),inset 0 2px 0 rgba(255,255,255,.4)}
+.marq-track{color:var(--o)}
+.marq-track span::after{color:var(--o)}
+/* ===== GLOSSY 3D THEME (end) ===== */
 </style>
 </head>
 <body>
@@ -279,6 +304,7 @@ Saṅkalpa
 </div>
 
 <div class="sec">Quick actions</div>
+<div class="wide" onclick="go('ai')"><div class="ic"><i class="ti ti-sparkles" aria-hidden="true"></i></div><div><b>Mārgadarśana</b><span>Progress advice and answers on Krishna consciousness</span></div></div>
 <div class="qa">
 <div onclick="go('japa')"><div class="qi"><i class="ti ti-circle-dotted" aria-hidden="true"></i></div><span>Japa</span></div>
 <div onclick="go('dana')"><div class="qi"><i class="ti ti-heart-handshake" aria-hidden="true"></i></div><span>Dāna</span></div>
@@ -450,6 +476,22 @@ Saṅkalpa
 
 </section>
 
+<section class="screen" id="ai">
+<div class="head">
+<button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
+<div><div class="brand" style="font-size:24px">Mārgadarśana</div><div class="muted">AI Guide</div></div>
+</div>
+<div class="card qb" data-q="japa"><p class="qt"></p><p class="qr"></p></div>
+<div class="card"><h3>Your progress</h3><p class="muted" id="aiRange"></p><div class="stats" id="aiStats" style="margin-top:10px"></div></div>
+<div class="card"><h3>Personal advice</h3><p class="muted">Based only on what you have logged in Samīkṣā.</p><div id="aiAdvice"></div></div>
+<div class="card"><h3>Ask a question</h3><p class="muted">Ask about japa, sādhanā, the Gītā, or your own practice.</p>
+<div class="chips" id="aiChips"></div>
+<textarea id="aiQ" rows="3" placeholder="Type your question…" aria-label="Your question"></textarea>
+<div class="btns"><button class="solid" id="aiBtn" onclick="askGuide()"><i class="ti ti-sparkles" aria-hidden="true"></i> Ask</button></div>
+<div id="aiAns" style="margin-top:12px;white-space:pre-wrap;font-size:15px;line-height:1.55;color:var(--ob)"></div>
+<p class="muted" id="aiNote" style="margin-top:12px"></p>
+</div>
+</section>
 <section class="screen" id="report">
 <div class="head">
 <button class="back" onclick="go('home')"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back</button>
@@ -465,6 +507,7 @@ Saṅkalpa
 </div>
 <div class="btns"><button onclick="shareReportWhatsApp()"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Share on WhatsApp</button></div>
 <div class="stats3" id="rpStats"></div>
+<div class="card" id="rpAdvice"></div>
 <div class="card"><h3 id="rpT_japa">Japa rounds</h3><div style="position:relative;height:220px"><canvas id="rpJapa"></canvas></div></div>
 <div class="card"><h3 id="rpT_sleep">Sleep</h3><div style="position:relative;height:220px"><canvas id="rpSleep"></canvas></div></div>
 <div class="card"><h3 id="rpT_sadhana">Sādhanā minutes</h3><div style="position:relative;height:220px"><canvas id="rpSadhana"></canvas></div></div>
@@ -1009,6 +1052,7 @@ dana:()=>renderDana(),
 japa:()=>renderJapa(),
 yojana:()=>renderYojana(),
 report:()=>renderReport(),
+ai:()=>renderAI(),
 mindmap:()=>loadMindMaps()
 };
 const navMap={home:'home',japa:'japa',artha:'artha',notes:'notes',notesFolder:'notes',notesPage:'notes',todo:'todo'};
@@ -2706,6 +2750,7 @@ function renderReport(){
 if(typeof Chart==='undefined'){toast('Charts could not load. Check your internet connection.');return}
 if(!$('rpMonth').value)$('rpMonth').value=ymd(new Date()).slice(0,7);
 const w=rpWindow(),b=rpBuckets(w),C=rpColors(),lbl=b.labels;
+renderReportAdvice();
 const S=ymd(w.start),E=ymd(w.end);
 const inW=s=>!!s&&s>=S&&s<=E;
 const jt=sum(japa.filter(x=>inW(x.date)),x=>x.rounds);
@@ -2761,101 +2806,220 @@ words.forEach(w=>{const t=cur?cur+' '+w:w;if(c.measureText(t).width<=maxW)cur=t;
 if(cur)out.push(cur);return out.length?out:[''];
 };
 /* Summary of the month: worked out from the data logged in this app (no outside AI service) */
-function reportInsights(){
-const w=rpWindow();const S=ymd(w.start),E=ymd(w.end);const inW=s=>!!s&&s>=S&&s<=E;
-const days=w.end.getDate();const t=jTarget();
-const jt=sum(japa.filter(x=>inW(x.date)),x=>x.rounds);
-const perDay={};japa.forEach(x=>{if(inW(x.date))perDay[x.date]=(perDay[x.date]||0)+x.rounds});
-const jMet=Object.values(perDay).filter(v=>v>=t).length;
-const nIn=nidraData.filter(x=>inW(x.date));
-const avgSleep=nIn.length?sum(nIn,nidraHours)/nIn.length:null;
-const nk=Object.keys(niyama).filter(inW),ny=nk.filter(k=>niyama[k]==='yes').length;
-const shMin=sum(sadhanaData.filter(x=>inW(x.date)),x=>x.minutes);
-const danaTot=sum(dana.filter(x=>inW(x.date)),x=>+x.amount||0);
-const dv=darshanData.filter(x=>inW(x.date)).length;
-const spentRows=expenses.filter(e=>e.type==='expense'&&inW(ymd(e.date)));
-const spent=sum(spentRows,e=>+e.amount||0);
-const income=sum(expenses.filter(e=>e.type==='income'&&inW(ymd(e.date))),e=>+e.amount||0);
-const pS=ymd(new Date(w.start.getFullYear(),w.start.getMonth()-1,1)),pE=ymd(new Date(w.start.getFullYear(),w.start.getMonth(),0));
-const prevSpent=sum(expenses.filter(e=>e.type==='expense'&&ymd(e.date)>=pS&&ymd(e.date)<=pE),e=>+e.amount||0);
-const byCat={};spentRows.forEach(e=>{byCat[e.cat]=(byCat[e.cat]||0)+(+e.amount||0)});
-const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0];
+/* ===== Progress engine: works out progress and advice from the entries in every menu ===== */
+const AI_SUGGEST=['How can I make my japa more focused?','What does the Bhagavad-gītā say about the mind?','How do I balance family life with sādhanā?','How should I study Śrīmad-Bhāgavatam daily?'];
+const AI_SETUP_MSG='AI answers need a one-time server setup. Your progress and advice on this screen work without it.';
+function coachStats(S,E){
+const inR=s=>!!s&&s>=S&&s<=E;
+const days=Math.round((parseYmd(E)-parseYmd(S))/86400000)+1;
+const prevE=ymd(addDays(parseYmd(S),-1)),prevS=ymd(addDays(parseYmd(S),-days));
+const inP=s=>!!s&&s>=prevS&&s<=prevE;
+const target=jTarget();
+const perDay=pred=>{const m={};japa.forEach(x=>{if(pred(x.date))m[x.date]=(m[x.date]||0)+(+x.rounds||0)});return m};
+const jm=perDay(inR),jp=perDay(inP);
+const sumVals=m=>Object.values(m).reduce((s,v)=>s+v,0);
+const nIn=nidraData.filter(x=>inR(x.date));
+const shIn=sadhanaData.filter(x=>inR(x.date));
+const shTypes={};shIn.forEach(x=>{shTypes[x.type]=(shTypes[x.type]||0)+1});
+const nk=Object.keys(niyama).filter(inR);
+const dIn=dana.filter(x=>inR(x.date));
+const exRows=expenses.filter(e=>e.type==='expense'&&inR(ymd(e.date)));
+const byCat={};exRows.forEach(e=>{const c=e.cat||'Other';byCat[c]=(byCat[c]||0)+(+e.amount||0)});
 const budgets=LS.get('sankalpa-budgets',{});
-const over=Object.keys(byCat).filter(c=>budgets[c]&&byCat[c]>budgets[c]);
+const today=ymd(new Date());
+return {
+days,target,
+jRounds:sumVals(jm),jPrev:sumVals(jp),daysMet:Object.values(jm).filter(v=>v>=target).length,
+avgSleep:nIn.length?sum(nIn,nidraHours)/nIn.length:null,
+shMin:sum(shIn,x=>+x.minutes||0),shPrev:sum(sadhanaData.filter(x=>inP(x.date)),x=>+x.minutes||0),shTypes,
+nk:nk.length,ny:nk.filter(k=>niyama[k]==='yes').length,
+dv:darshanData.filter(x=>inR(x.date)).length,
+danaTot:sum(dIn,x=>+x.amount||0),danaCount:dIn.length,
+spent:sum(exRows,e=>+e.amount||0),
+income:sum(expenses.filter(e=>e.type==='income'&&inR(ymd(e.date))),e=>+e.amount||0),
+top:Object.entries(byCat).sort((a,b)=>b[1]-a[1])[0]||null,
+over:Object.keys(byCat).filter(c=>budgets[c]&&byCat[c]>budgets[c]),
+overdue:todos.filter(t=>!t.done&&t.due&&t.due<today).length,
+pending:todos.filter(t=>!t.done).length
+};
+}
+function japaStreak(target){
+const per={};japa.forEach(x=>{per[x.date]=(per[x.date]||0)+(+x.rounds||0)});
+let k=ymd(new Date());if((per[k]||0)<target)k=ymd(addDays(parseYmd(k),-1));
+let n=0;while((per[k]||0)>=target){n++;k=ymd(addDays(parseYmd(k),-1))}
+return n;
+}
+function coachAdvice(st,streak){
+const T=[];const pc=v=>Math.round(v);
+if(st.jRounds===0)T.push(['Japa','No japa logged in this period. Choose one fixed time each day, even for a single round, and log it.']);
+else if(st.daysMet/st.days<0.5)T.push(['Japa','Your '+st.target+'-round target was met on '+st.daysMet+' of '+st.days+' days. Chant at the same time each day, before other tasks, until it becomes steady.']);
+else T.push(['Japa','Your '+st.target+'-round target was met on '+st.daysMet+' of '+st.days+' days. This is a steady routine. Keep the same time of day.']);
+if(st.jPrev>0){const ch=(st.jRounds-st.jPrev)/st.jPrev*100;
+if(ch>10)T.push(['Progress','Japa rounds are up about '+pc(ch)+'% on the previous period. Note what helped and keep it.']);
+else if(ch<-10)T.push(['Progress','Japa rounds are down about '+pc(-ch)+'% on the previous period. Look at what changed in your routine and return to your fixed time.']);}
+if(streak>=3)T.push(['Consistency','You have met your japa target for '+streak+' days in a row. Plan ahead for travel or busy days so the streak continues.']);
+if(st.avgSleep===null)T.push(['Sleep','No wake-up times logged. Log them in Nidrā to see your pattern.']);
+else if(st.avgSleep<6)T.push(['Sleep','Average sleep is about '+st.avgSleep.toFixed(1)+' hours. Moving bedtime 15 minutes earlier for a week can make early rising for japa easier.']);
+else if(st.avgSleep<7)T.push(['Sleep','Average sleep is about '+st.avgSleep.toFixed(1)+' hours. A fixed wake-up time helps your morning sādhanā.']);
+else T.push(['Sleep','Average sleep of '+st.avgSleep.toFixed(1)+' hours is healthy. Keep the same wake-up time.']);
+const perDay=st.shMin/st.days;
+if(st.shMin===0)T.push(['Sādhanā','No sādhanā logged. Start with 10 minutes of svādhyāya (reading) each morning.']);
+else if(perDay<15)T.push(['Sādhanā','About '+pc(perDay)+' minutes a day on average. Add a daily reading of 10 to 15 minutes to deepen your practice.']);
+else T.push(['Sādhanā','About '+pc(perDay)+' minutes a day on average. Good effort. Consider adding one seva activity each week.']);
+if(st.shMin>0&&!st.shTypes.reading)T.push(['Study','No reading logged in this period. Reading Bhagavad-gītā or Śrīmad-Bhāgavatam daily builds understanding alongside chanting.']);
+if(st.nk>0){const r=st.ny/st.nk;
+if(r<0.6)T.push(['Niyama','Followed on '+st.ny+' of '+st.nk+' marked days. Choose the niyama you miss most and set one daily reminder for it.']);
+else if(r>=0.8)T.push(['Niyama','Followed on '+st.ny+' of '+st.nk+' marked days. Strong discipline. Keep it steady.']);}
+else T.push(['Niyama','No niyama days marked yet. Marking each day shows where you slip.']);
+if(st.dv===0)T.push(['Darśana','No visits logged. Plan a temple visit or a home altar darśana in the coming week.']);
+if(st.danaCount===0)T.push(['Dāna','No dāna logged. A small, regular contribution builds the habit of giving.']);
+if(st.income>0&&st.spent>st.income)T.push(['Wealth','Spending was '+money(st.spent-st.income)+' more than income. Start with your largest category'+(st.top?', '+st.top[0]:'')+'.']);
+else if(st.top)T.push(['Wealth','Largest spending category: '+st.top[0]+' ('+money(st.top[1])+'). Review its monthly budget.']);
+if(st.over.length)T.push(['Wealth','Over budget: '+st.over.join(', ')+'. Adjust the limits or cut back.']);
+if(st.overdue>0)T.push(['Kārya','You have '+st.overdue+' overdue item(s). Clear or reschedule them so they do not pile up.']);
+if(!T.length)T.push(['Overall','Your entries look balanced. Keep the routine and review again next week.']);
+return T;
+}
+function reportInsights(){
+const w=rpWindow();const S=ymd(w.start),E=ymd(w.end);
+const st=coachStats(S,E);
 const kpis=[
-['Japa rounds',jt+' (target '+t+' a day; met on '+jMet+' of '+days+' days)'],
-['Average sleep',avgSleep?avgSleep.toFixed(1)+' h':'Not logged'],
-['Niyama followed',nk.length?ny+' of '+nk.length+' marked days':'Not marked'],
-['Sādhanā',shMin+' min'],
-['Darśana visits',String(dv)],
-['Donations',money(danaTot)],
-['Spent (Artha)',money(spent)],
-['Income (Artha)',money(income)]];
-const tips=[];
-if(jMet<days*0.5)tips.push('Japa: the daily target was met on fewer than half the days. Fix one time each morning for japa and track it on the Japa screen.');
-else tips.push('Japa: the daily target was met on '+jMet+' days. Keep the steady routine.');
-if(avgSleep===null)tips.push('Sleep: log your wake-up times to see your pattern.');
-else if(avgSleep<7)tips.push('Sleep: the average is under 7 hours. Try a fixed bedtime about 30 minutes earlier.');
-else tips.push('Sleep: the average of '+avgSleep.toFixed(1)+' hours is good. Keep the same bedtime.');
-if(nk.length&&ny/nk.length<0.6)tips.push('Niyama: followed on under 60% of marked days. Choose the one that slips most and keep a daily reminder for it.');
-if(shMin<days*10)tips.push('Sādhanā: only '+shMin+' minutes this month. A small daily minimum, such as 10 minutes of svādhyāya, is easier to keep.');
-if(dv===0)tips.push('Darśana: no visits logged this month. Plan a temple visit or a home altar darśana.');
-if(income>0&&spent>income)tips.push('Spending was '+money(spent-income)+' more than income this month. Review the largest categories first.');
-else if(income>0)tips.push('Savings this month: about '+Math.round((income-spent)/income*100)+'% of income.');
-if(prevSpent>0){const ch=(spent-prevSpent)/prevSpent*100;if(ch>10)tips.push('Spending is up about '+Math.round(ch)+'% from last month.');else if(ch<-10)tips.push('Spending is down about '+Math.round(-ch)+'% from last month.')}
-if(top)tips.push('Largest spending category: '+top[0]+' ('+money(top[1])+'). Set or review a monthly budget for it.');
-if(over.length)tips.push('Over budget this month: '+over.join(', ')+'. Adjust the limits or cut back.');
-return {kpis,tips};
+['Japa rounds',st.jRounds+' (target '+st.target+' a day; met on '+st.daysMet+' of '+st.days+' days)'],
+['Average sleep',st.avgSleep!==null?st.avgSleep.toFixed(1)+' h':'Not logged'],
+['Niyama followed',st.nk?st.ny+' of '+st.nk+' marked days':'Not marked'],
+['Sādhanā',st.shMin+' min ('+Math.round(st.shMin/st.days)+' min a day)'],
+['Darśana visits',String(st.dv)],
+['Dāna given',money(st.danaTot)+' ('+st.danaCount+' entries)'],
+['Spent (Artha)',money(st.spent)],
+['Income (Artha)',money(st.income)],
+['Kārya overdue',String(st.overdue)]];
+return {kpis,tips:coachAdvice(st,japaStreak(st.target)),stats:st};
+}
+function renderReportAdvice(){
+const box=$('rpAdvice');if(!box)return;
+const ins=reportInsights();
+box.replaceChildren(
+el('h3',{text:'KPI summary and advice'}),
+el('p',{class:'muted',text:'Worked out from the entries logged in this app for the selected month.'}),
+...ins.kpis.map(([k,v])=>el('div',{class:'wkrow'},el('span',{text:k}),el('span',{text:v}))),
+el('h4',{text:'Advice and suggestions'}),
+...ins.tips.map(([h,t])=>el('div',{class:'mrow'},el('b',{text:h+': '}),el('span',{text:t}))));
+}
+/* AI guide */
+async function aiCall(payload,ms){
+if(!API_URL)throw new Error('not-connected');
+let timer;
+const timeout=new Promise((_,rej)=>{timer=setTimeout(()=>rej(Object.assign(new Error('timeout'),{name:'AbortError'})),ms||20000)});
+const work=(async()=>{
+const r=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({app:'sankalpa',sent:new Date().toISOString()},payload))});
+let j=null;try{j=await r.json()}catch(e){throw new Error('bad-reply')}
+if(!j||!j.ok)throw new Error(j&&j.error?j.error:'Server error');
+return String(j.answer||'');
+})();
+try{return await Promise.race([work,timeout])}finally{clearTimeout(timer)}
+}
+function renderAI(){
+const today=new Date();const S=ymd(addDays(today,-29)),E=ymd(today);
+const st=coachStats(S,E);const streak=japaStreak(st.target);
+$('aiRange').textContent=fmtDate(parseYmd(S))+' to '+fmtDate(today)+' · compared with the 30 days before';
+const tile=(label,val,note)=>el('div',{class:'stat'},el('span',{text:label}),el('b',{text:val,style:'font-size:17px'}),el('span',{text:note||''}));
+const delta=(cur,prev)=>prev>0?((cur-prev)>=0?'+':'')+Math.round((cur-prev)/prev*100)+'% vs before':'No earlier data';
+$('aiStats').replaceChildren(
+tile('Japa rounds',String(st.jRounds),delta(st.jRounds,st.jPrev)),
+tile('Target met',st.daysMet+' of '+st.days+' days',''),
+tile('Japa streak',streak+' days',''),
+tile('Sādhanā per day',Math.round(st.shMin/st.days)+' min',delta(st.shMin,st.shPrev)),
+tile('Average sleep',st.avgSleep!==null?st.avgSleep.toFixed(1)+' h':'Not logged',''),
+tile('Niyama',st.nk?st.ny+' of '+st.nk+' days':'Not marked',''),
+tile('Darśana visits',String(st.dv),''),
+tile('Dāna given',money(st.danaTot),''));
+$('aiAdvice').replaceChildren(...coachAdvice(st,streak).map(([h,t])=>el('div',{class:'mrow'},el('b',{text:h}),el('div',{class:'ytext',text:t}))));
+if(!$('aiChips').childElementCount)AI_SUGGEST.forEach(q=>$('aiChips').appendChild(el('button',{class:'chip',text:q,onclick:()=>{$('aiQ').value=q}})));
+$('aiNote').textContent='Guidance is for reflection. It does not replace a senior devotee or your spiritual master’s instructions.';
+}
+async function askGuide(){
+const q=$('aiQ').value.trim();
+if(q.length<3){toast('Type your question first');return}
+if(q.length>1000){toast('Please keep the question under 1000 characters');return}
+const today=new Date();const S=ymd(addDays(today,-29)),E=ymd(today);
+const st=coachStats(S,E);const streak=japaStreak(st.target);
+const out=$('aiAns');const btn=$('aiBtn');
+out.textContent='Thinking…';btn.disabled=true;
+try{
+const ans=await aiCall({type:'ai',question:q,progress:{window:'last 30 days',japaRounds:st.jRounds,japaTarget:st.target,targetMetDays:st.daysMet,japaStreak:streak,sadhanaMinutes:st.shMin,sadhanaTypes:st.shTypes,averageSleepHours:st.avgSleep,niyamaFollowedDays:st.ny,niyamaMarkedDays:st.nk,darshanVisits:st.dv,danaEntries:st.danaCount},advice:coachAdvice(st,streak).map(a=>a[1])},30000);
+out.textContent=ans||'No answer was received. Please try again.';
+}catch(e){
+out.textContent=e.message==='not-connected'?AI_SETUP_MSG:e.name==='AbortError'?'The AI service took too long to answer. Please try again.':e.message==='bad-reply'?'The AI service is not set up yet: the server did not return an answer. Check the Apps Script setup (see the setup steps).':e.message==='Failed to fetch'?'Could not reach the AI service. Check your connection and try again.':'The AI service said: '+e.message;
+}finally{btn.disabled=false}
+}
+/* Professional PDF layout shared by the Report, Artha and Darshan PDFs */
+const PDF_TOP=100,PDF_BOTTOM=800;
+function pdfKit(doc,title,sub){
+const K={M:40,CW:515,y:PDF_TOP};
+const chrome=()=>{
+doc.setFillColor(74,53,36);doc.rect(0,0,595,62,'F');
+doc.setFillColor(194,102,26);doc.rect(0,62,595,4,'F');
+const a=pdfTxt(title,'700 19px "Cormorant Garamond", Georgia, serif',19,'#FBF6EE');doc.addImage(a.data,'PNG',40,12,a.w,a.h);
+const b=pdfTxt(sub,'600 10px Nunito, Arial, sans-serif',10,'#E9A24A');doc.addImage(b.data,'PNG',40,40,b.w,b.h);
+};
+chrome();
+K.newPage=()=>{doc.addPage();chrome();K.y=PDF_TOP};
+K.ensure=h=>{if(K.y+h>PDF_BOTTOM)K.newPage()};
+K.img=(im,maxH)=>{let k=Math.min(1,K.CW/im.w);if(maxH&&im.h*k>maxH)k=maxH/im.h;const w=im.w*k,h=im.h*k;K.ensure(h);doc.addImage(im.data,'PNG',K.M,K.y,w,h);K.y+=h+6};
+K.text=(t,font,size,color)=>pdfWrap(t,font,K.CW).forEach(ln=>{const im=pdfTxt(ln,font,size,color);K.ensure(im.h+2);doc.addImage(im.data,'PNG',K.M,K.y,im.w,im.h);K.y+=im.h+2});
+K.heading=t=>{K.y+=8;K.ensure(34);const im=pdfTxt(t,'700 14px Nunito, Arial, sans-serif',14,'#4A3524');doc.addImage(im.data,'PNG',K.M,K.y,im.w,im.h);K.y+=im.h+2;doc.setDrawColor(194,102,26);doc.setLineWidth(1);doc.line(K.M,K.y,K.M+K.CW,K.y);K.y+=8};
+K.table=rows=>rows.forEach((r,i)=>{
+const lines=pdfWrap(r[1],'400 11px Nunito, Arial, sans-serif',K.CW*0.5-16);
+const h=Math.max(22,lines.length*14+10);
+K.ensure(h);
+if(i%2===0){doc.setFillColor(251,243,228);doc.rect(K.M,K.y,K.CW,h,'F')}
+const lab=pdfTxt(r[0],'600 11px Nunito, Arial, sans-serif',11,'#4A3524');
+doc.addImage(lab.data,'PNG',K.M+8,K.y+(h-lab.h)/2,lab.w,lab.h);
+lines.forEach((ln,li)=>{const v=pdfTxt(ln,'400 11px Nunito, Arial, sans-serif',11,'#4A3524');doc.addImage(v.data,'PNG',K.M+K.CW*0.5,K.y+5+li*14,v.w,v.h)});
+K.y+=h;
+});
+K.bullets=items=>items.forEach(t=>pdfWrap(t,'400 11px Nunito, Arial, sans-serif',K.CW-14).forEach((ln,li)=>{
+const im=pdfTxt(ln,'400 11px Nunito, Arial, sans-serif',11,'#4A3524');K.ensure(im.h+3);
+if(li===0){const d=pdfTxt('•','700 11px Nunito, Arial, sans-serif',11,'#C2661A');doc.addImage(d.data,'PNG',K.M,K.y,d.w,d.h)}
+doc.addImage(im.data,'PNG',K.M+12,K.y,im.w,im.h);K.y+=im.h+3}));
+K.footers=left=>{const n=doc.internal.getNumberOfPages();for(let i=1;i<=n;i++){doc.setPage(i);doc.setDrawColor(234,219,198);doc.setLineWidth(0.6);doc.line(40,812,555,812);const l=pdfTxt(left,'400 9px Nunito, Arial, sans-serif',9,'#8A7564');doc.addImage(l.data,'PNG',40,817,l.w,l.h);const r=pdfTxt('Page '+i+' of '+n,'600 9px Nunito, Arial, sans-serif',9,'#8A7564');doc.addImage(r.data,'PNG',555-r.w,817,r.w,r.h)}};
+return K;
 }
 async function buildReportPdf(){
 renderReport();
 const dets=['pie','bar'].map(id=>$(id)&&$(id).closest('details')).filter(Boolean);
 const was=dets.map(d=>d.open);
 dets.forEach(d=>d.open=true);
+const artSec=$('artha');const artWasOn=artSec.classList.contains('on');
+artSec.classList.add('on');
 renderArtha();
 await new Promise(r=>setTimeout(r,600));
 await document.fonts.ready;
-const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
-const PH=842,M=40,CW=595-2*M;
-let y=M;
-const ensure=h=>{if(y+h>PH-M){doc.addPage();y=M}};
-const addImg=(img,maxH)=>{let k=Math.min(1,CW/img.w);if(img.h*k>maxH)k=maxH/img.h;const w=img.w*k,h=img.h*k;ensure(h);doc.addImage(img.data,'PNG',M,y,w,h);y+=h+8};
-const block=(text,font,size,color)=>{pdfWrap(text,font,CW).forEach(ln=>{const im=pdfTxt(ln,font,size,color);ensure(im.h+2);doc.addImage(im.data,'PNG',M,y,im.w,im.h);y+=im.h+2})};
-const H2='700 15px Nunito, Arial, sans-serif',BODY='400 12px Nunito, Arial, sans-serif';
 const m=monthSel();
-addImg(pdfTxt('Samīkṣā','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
-addImg(pdfTxt('Report · '+monthLabel(m),'700 14px Nunito, Arial, sans-serif',14,'#8A7564'),30);
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+const K=pdfKit(doc,'Samīkṣā · Monthly Report',monthLabel(m)+' · Generated '+fmtDate(new Date()));
+K.img(pdfTxt('Monthly report','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
 const qt=(document.querySelector('#report .qb .qt')||{}).textContent||'';
 const qr=(document.querySelector('#report .qb .qr')||{}).textContent||'';
-if(qt){y+=4;block(qt,'italic 400 14px "Cormorant Garamond", Georgia, serif',14,'#4A3524');block(qr,'400 11px Nunito, Arial, sans-serif',11,'#8A7564')}
-y+=8;
-document.querySelectorAll('#rpStats .stat').forEach(st=>{
-block(st.querySelector('span').textContent+': '+st.querySelector('b').textContent,'600 14px Nunito, Arial, sans-serif',14,'#4A3524');
-});
-y+=10;
+if(qt){K.text(qt,'italic 400 14px "Cormorant Garamond", Georgia, serif',14,'#4A3524');K.text(qr,'400 10px Nunito, Arial, sans-serif',10,'#8A7564')}
 const ins=reportInsights();
-block('Summary, tips and suggestions',H2,15,'#C2661A');
-ins.kpis.forEach(([k,v])=>block(k+': '+v,'600 12px Nunito, Arial, sans-serif',12,'#4A3524'));
-y+=4;
-ins.tips.forEach(tp=>block('• '+tp,BODY,12,'#4A3524'));
-block('Generated from the data logged in this app.','400 10px Nunito, Arial, sans-serif',10,'#8A7564');
-y+=12;
+K.heading('Key performance indicators');
+K.table(ins.kpis);
+let aiText='';
+try{aiText=await aiCall({type:'summary',month:m,stats:ins.stats,advice:ins.tips.map(a=>a[1])},20000)}catch(e){aiText=''}
+if(aiText){K.heading('AI summary');K.text(aiText,'400 11px Nunito, Arial, sans-serif',11,'#4A3524')}
+K.heading('Advice and suggestions');
+K.bullets(ins.tips.map(a=>a[0]+': '+a[1]));
+K.text(aiText?'Advice above is rule-based from the logged data. The AI summary is written by the AI service.':'Generated from the data logged in this app.','400 9px Nunito, Arial, sans-serif',9,'#8A7564');
 const sections=[['rpT_japa','rpJapa'],['rpT_sleep','rpSleep'],['rpT_sadhana','rpSadhana'],['rpT_niyama','rpNiyama'],['rpT_spend','rpSpend'],['rpT_dana','rpDana'],['rpT_darshan','rpDarshan']];
-for(const [tid,cid] of sections){
-addImg(pdfTxt($(tid).textContent,H2,15,'#4A3524'),30);
-addImg(chartPng(cid),260);
-y+=12;
-}
-block('Artha: wealth (current Artha filter)',H2,15,'#C2661A');
-document.querySelectorAll('#artha .stats .stat').forEach(st=>{
-block(st.querySelector('span').textContent+': '+st.querySelector('b').textContent,'600 13px Nunito, Arial, sans-serif',13,'#4A3524');
-});
-y+=8;
-addImg(pdfTxt('Spending by category','700 15px Nunito, Arial, sans-serif',15,'#4A3524'),30);
-addImg(chartPng('pie'),260);
-y+=12;
-addImg(pdfTxt('Spending by month','700 15px Nunito, Arial, sans-serif',15,'#4A3524'),30);
-addImg(chartPng('bar'),260);
+K.heading('Practice and wealth charts');
+for(const [tid,cid] of sections){K.ensure(40);K.img(pdfTxt($(tid).textContent,'700 13px Nunito, Arial, sans-serif',13,'#4A3524'),30);K.img(chartPng(cid),240)}
+K.heading('Artha · wealth (current filter)');
+K.table([...document.querySelectorAll('#artha .stats .stat')].map(st=>[st.querySelector('span').textContent,st.querySelector('b').textContent]));
+K.img(pdfTxt('Spending by category','700 13px Nunito, Arial, sans-serif',13,'#4A3524'),30);K.img(chartPng('pie'),240);
+K.img(pdfTxt('Spending by month','700 13px Nunito, Arial, sans-serif',13,'#4A3524'),30);K.img(chartPng('bar'),240);
+K.footers('Samīkṣā · Monthly report · '+monthLabel(m));
+if(!artWasOn)artSec.classList.remove('on');
 dets.forEach((d,i)=>d.open=was[i]);
 return {doc,name:'Samiksha-Report-'+m+'.pdf'};
 }
@@ -2952,47 +3116,6 @@ return {data:c.toDataURL('image/png'),w:w,h:h};
 }
 
 /* Darshan: visit history table PDF */
-async function exportDarshanPdf(){
-if(!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
-if(!darshanData.length){toast('No visits to export yet');return}
-await document.fonts.ready;
-const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
-const PH=842,M=40,CW=595-2*M;
-const mctx=document.createElement('canvas').getContext('2d');
-const wrapLines=(text,font,maxW)=>{
-mctx.font=font;const words=String(text||'').split(/\s+/).filter(Boolean);const out=[];let line='';
-words.forEach(w=>{const t=line?line+' '+w:w;if(mctx.measureText(t).width<=maxW)line=t;else{if(line)out.push(line);line=w}});
-if(line)out.push(line);return out.length?out:[''];
-};
-const cols=[{h:'Date',w:68},{h:'Temple',w:118},{h:'Place',w:100},{h:'Occasion',w:87},{h:'Reflection',w:CW-373}];
-const BODY='400 10px Nunito, Arial, sans-serif',HEAD='700 10px Nunito, Arial, sans-serif';
-let y=M;
-const drawImg=(img,x,yy)=>doc.addImage(img.data,'PNG',x,yy,img.w,img.h);
-const drawHead=()=>{
-doc.setFillColor(194,102,26);doc.rect(M,y,CW,18,'F');
-let x=M;cols.forEach(c=>{drawImg(pdfTxt(c.h,HEAD,10,'#FFFFFF'),x+4,y+3);x+=c.w});y+=18;
-};
-drawImg(pdfTxt('Darśana · Visit history','600 26px "Cormorant Garamond", Georgia, serif',26,'#C2661A'),M,y);y+=34;
-drawImg(pdfTxt('All visits: '+darshanData.length+' · Generated '+fmtDate(new Date()),'700 12px Nunito, Arial, sans-serif',12,'#8A7564'),M,y);y+=20;
-drawHead();
-const rows=[...darshanData].sort((a,b)=>a.date.localeCompare(b.date));
-rows.forEach((x,i)=>{
-const vals=[fmtDate(parseYmd(x.date)),x.temple||'',x.place||'',x.occasion||'',x.reflection||''];
-const cells=vals.map((v,ci)=>wrapLines(v,BODY,cols[ci].w-8));
-const lines=Math.max(...cells.map(c=>c.length));
-const h=lines*12+8;
-if(y+h>PH-M){doc.addPage();y=M;drawHead()}
-if(i%2===0){doc.setFillColor(251,243,228);doc.rect(M,y,CW,h,'F')}
-let cx=M;
-cells.forEach((c,ci)=>{c.forEach((ln,li)=>drawImg(pdfTxt(ln,BODY,10,'#4A3524'),cx+4,y+4+li*12));cx+=cols[ci].w});
-y+=h;
-});
-const name='Darshan-Visit-History-'+ymd(new Date())+'.pdf';
-doc.save(name);
-toast('PDF saved in your default downloads folder: '+name);
-}
-
-/* Artha: report PDF and WhatsApp share */
 async function buildArthaPdf(){
 const dets=['pie','bar'].map(id=>$(id)&&$(id).closest('details')).filter(Boolean);
 const was=dets.map(d=>d.open);
@@ -3000,29 +3123,57 @@ dets.forEach(d=>d.open=true);
 renderArtha();
 await new Promise(r=>setTimeout(r,500));
 await document.fonts.ready;
-const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
-const PH=842,M=40,CW=595-2*M;
-let y=M;
-const ensure=h=>{if(y+h>PH-M){doc.addPage();y=M}};
-const addImg=(img,maxH)=>{let k=Math.min(1,CW/img.w);if(img.h*k>maxH)k=maxH/img.h;const w=img.w*k,h=img.h*k;ensure(h);doc.addImage(img.data,'PNG',M,y,w,h);y+=h+8};
 const pick=id=>{const t=$(id)&&$(id).querySelector('.msel-sum span');return t?t.textContent:''};
-const filt='Months: '+pick('cMonths')+' · Categories: '+pick('cCats');
-addImg(pdfTxt('Artha','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
-addImg(pdfTxt('Wealth report · '+filt,'700 12px Nunito, Arial, sans-serif',12,'#8A7564'),30);
-y+=8;
-document.querySelectorAll('#artha .stats .stat').forEach(st=>{
-addImg(pdfTxt(st.querySelector('span').textContent+': '+st.querySelector('b').textContent,'600 14px Nunito, Arial, sans-serif',14,'#4A3524'),24);
-});
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+const K=pdfKit(doc,'Artha · Wealth report','Months: '+pick('cMonths')+' · Categories: '+pick('cCats')+' · '+fmtDate(new Date()));
+K.img(pdfTxt('Wealth summary','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
+K.heading('Key figures');
+K.table([...document.querySelectorAll('#artha .stats .stat')].map(st=>[st.querySelector('span').textContent,st.querySelector('b').textContent]));
 const mc=($('mCompare')||{}).textContent;
-if(mc)addImg(pdfTxt(mc,'400 12px Nunito, Arial, sans-serif',12,'#4A3524'),30);
-y+=8;
-addImg(pdfTxt('Spending by category','700 15px Nunito, Arial, sans-serif',15,'#4A3524'),30);
-addImg(chartPng('pie'),260);
-y+=12;
-addImg(pdfTxt('Spending by month','700 15px Nunito, Arial, sans-serif',15,'#4A3524'),30);
-addImg(chartPng('bar'),260);
+if(mc)K.text(mc,'400 11px Nunito, Arial, sans-serif',11,'#4A3524');
+K.heading('Spending by category');K.img(chartPng('pie'),240);
+K.heading('Spending by month');K.img(chartPng('bar'),240);
+K.footers('Samīkṣā · Artha wealth report');
 dets.forEach((d,i)=>d.open=was[i]);
 return {doc,name:'Artha-Wealth-Report-'+ymd(new Date())+'.pdf'};
+}
+async function exportDarshanPdf(){
+if(!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
+if(!darshanData.length){toast('No visits to export yet');return}
+await document.fonts.ready;
+const doc=new window.jspdf.jsPDF({unit:'pt',format:'a4'});
+const cols=[{h:'Date',w:68},{h:'Temple',w:118},{h:'Place',w:100},{h:'Occasion',w:87},{h:'Reflection',w:142}];
+const BODY='400 10px Nunito, Arial, sans-serif',HEAD='700 10px Nunito, Arial, sans-serif';
+const mctx=document.createElement('canvas').getContext('2d');
+const wrapLines=(text,font,maxW)=>{
+mctx.font=font;const words=String(text||'').split(/\s+/).filter(Boolean);const out=[];let line='';
+words.forEach(w=>{const t=line?line+' '+w:w;if(mctx.measureText(t).width<=maxW)line=t;else{if(line)out.push(line);line=w}});
+if(line)out.push(line);return out.length?out:[''];
+};
+const K=pdfKit(doc,'Darśana · Visit history','All visits: '+darshanData.length+' · Generated '+fmtDate(new Date()));
+K.img(pdfTxt('Visit history','600 30px "Cormorant Garamond", Georgia, serif',30,'#C2661A'),60);
+const drawHead=()=>{
+doc.setFillColor(74,53,36);doc.rect(K.M,K.y,K.CW,20,'F');
+let x=K.M;cols.forEach(c=>{const im=pdfTxt(c.h,HEAD,10,'#FBF6EE');doc.addImage(im.data,'PNG',x+5,K.y+5,im.w,im.h);x+=c.w});
+K.y+=20;
+};
+drawHead();
+const rows=[...darshanData].sort((a,b)=>a.date.localeCompare(b.date));
+rows.forEach((x,i)=>{
+const vals=[fmtDate(parseYmd(x.date)),x.temple||'',x.place||'',x.occasion||'',x.reflection||''];
+const cells=vals.map((v,ci)=>wrapLines(v,BODY,cols[ci].w-10));
+const lines=Math.max(...cells.map(c=>c.length));
+const h=lines*12+8;
+if(K.y+h>PDF_BOTTOM){K.newPage();drawHead()}
+if(i%2===0){doc.setFillColor(251,243,228);doc.rect(K.M,K.y,K.CW,h,'F')}
+let cx=K.M;
+cells.forEach((c,ci)=>{c.forEach((ln,li)=>{const im=pdfTxt(ln,BODY,10,'#4A3524');doc.addImage(im.data,'PNG',cx+5,K.y+4+li*12,im.w,im.h)});cx+=cols[ci].w});
+K.y+=h;
+});
+K.footers('Samīkṣā · Darśana visit history');
+const name='Darshan-Visit-History-'+ymd(new Date())+'.pdf';
+doc.save(name);
+toast('PDF saved in your default downloads folder: '+name);
 }
 async function shareArthaWhatsApp(){
 if(typeof Chart==='undefined'||!window.jspdf){toast('The PDF tool could not load. Check your internet connection.');return}
